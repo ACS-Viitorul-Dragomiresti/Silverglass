@@ -1,0 +1,22 @@
+[package]
+name = "silverglass-radial-status-native"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+libc = "0.2"
+phoenix-hook = { git = "https://github.com/sunbird-tools/sunbird", rev = "2eaaadf8d92d34006e142749ddf20915b4c2a0b0" }
+phoecord-sigs = { git = "https://github.com/Nanda070/phoecord", rev = "6a8f6e6783825d190c4a40931ce556950ba765af" }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "z"
+strip = true
+panic = "unwind"
