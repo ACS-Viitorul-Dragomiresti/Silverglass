@@ -1,15 +1,11 @@
 name: Radial Status native plugin
 
-concurrency:
-  group: radial-status-main
-  cancel-in-progress: true
-
 on:
   push:
     branches: [main]
     paths:
       - "radial-status/**"
-      - ".github/workflows/radial-status.yml"
+      - "!radial-status/artifacts/**"
   workflow_dispatch:
 
 permissions:
