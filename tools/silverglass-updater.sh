@@ -4,6 +4,7 @@ set -eo pipefail
 TITLE="Silverglass Updater"
 BASE="https://raw.githubusercontent.com/ACS-Viitorul-Dragomiresti/Silverglass/main"
 THEME_FILE="Silverglass-dev.theme.css"
+SELF_PATH="$(readlink -f "$0" 2>/dev/null || printf '%s' "$0")"
 DATA_HOME="$HOME/.local/share"
 if [ -n "$XDG_DATA_HOME" ]; then DATA_HOME="$XDG_DATA_HOME"; fi
 THEME_DIR="$DATA_HOME/sunbird/themes"
@@ -50,6 +51,7 @@ download() {
 }
 
 download "themes/$THEME_FILE" "$TMP/$THEME_FILE"
+download "tools/silverglass-updater.sh" "$TMP/silverglass-updater.sh"
 mkdir -p "$TMP/fonts"
 FONT_FILES="Figtree-Regular.ttf Figtree-Medium.ttf Figtree-SemiBold.ttf Figtree-Bold.ttf Figtree-ExtraBold.ttf OFL-Figtree.txt"
 for name in $FONT_FILES; do
@@ -58,6 +60,7 @@ done
 
 CHANGED=0
 if ! cmp -s "$TMP/$THEME_FILE" "$THEME_DIR/$THEME_FILE"; then CHANGED=1; fi
+if ! cmp -s "$TMP/silverglass-updater.sh" "$SELF_PATH"; then CHANGED=1; fi
 for name in $FONT_FILES; do
   if ! cmp -s "$TMP/fonts/$name" "$THEME_DIR/fonts/$name"; then CHANGED=1; fi
 done
@@ -74,6 +77,9 @@ else
   for name in $FONT_FILES; do
     install -Dm644 "$TMP/fonts/$name" "$THEME_DIR/fonts/$name"
   done
+  if [ -w "$(dirname "$SELF_PATH")" ] || [ -w "$SELF_PATH" ]; then
+    install -Dm755 "$TMP/silverglass-updater.sh" "$SELF_PATH"
+  fi
   kdialog --title "$TITLE" --msgbox "Silverglass was updated to $VERSION.\n\nIn Sunbird, switch to another theme and back (or reload Sunbird) to apply the updated fonts and styling. Your wallpaper file was left untouched."
 fi
 
