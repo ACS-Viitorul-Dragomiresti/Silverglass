@@ -1,25 +1,31 @@
 # Radial status: native implementation
 
-## Status
+## Current status
 
-Not implemented in the theme yet. A CSS-only imitation is not reliable in Sunbird.
+The native library builds and passes its 15 unit tests, and Sunbird successfully packages the WASM wrapper. However, the first runtime attempt on the target CachyOS/Discord Phoenix installation failed during `native::load`.
 
-## Why this needs a native plugin
+The first wrapper hid the underlying error behind a generic toast. A diagnostic revision now displays the actual `native::load` error so we can distinguish permission, download, checksum, ABI/load and avatar-locator failures. Until that is tested, **do not treat RadialStatus as working or install the previous artifact**.
 
-The BetterDiscord RadialStatus theme identifies Discord's SVG masks and status-coloured rectangles with selectors such as `foreignObject[mask*=online]` and `rect[fill="#43b581"]`. Sunbird's Phoenix element-rule selector language does not expose DOM classes or arbitrary SVG attributes, so those selectors cannot be ported directly.
+## Why the BetterDiscord CSS cannot be copied into a Sunbird theme
 
-A correct implementation needs to run around Phoenix's native `mana_gpui::components::avatar::Avatar` render function.
+The BetterDiscord implementation works by selecting Discord DOM classes and SVG attributes such as `.wrapper_...`, `rect[fill="#43a55a"]` and `foreignObject[mask*=mobile]`, then changing masks, clipping and SVG strokes.
+
+Sunbird's theme engine does not have a browser DOM. Its selector language does not support those class and arbitrary attribute selectors, and its element-rule properties do not expose the SVG mask/clip-path/background-image operations used by RadialStatus. Sunbird does support limited rules and pseudo-elements, but those cannot read the user's current presence state and recolor an avatar ring accordingly.
+
+A purely CSS theme may be able to add a static decorative outline at a known container; it cannot reproduce status-aware RadialStatus across avatar sizes and contexts.
 
 ## Intended implementation
 
-1. Use Sunbird's native plugin API and its per-build code index.
-2. Locate Phoenix's Avatar render closures and decode the avatar cell layout, including the status and size byte offsets. Never bake one Discord build's raw memory offsets into the plugin.
-3. Before the original render, read the avatar's own status byte. If it has no status, leave the avatar unchanged. Otherwise suppress the small status dot and temporarily choose the closest supported inset avatar size.
-4. Call the original renderer.
-5. After the render, add a GPUI overlay: a circular border in the status colour, centred on the avatar element. Restore the original footprint so the ring does not enlarge or shift the row.
-6. Hide the separate status dots drawn beside avatars in DM/member rows, but only where the ring is present.
+The companion native plugin reads the avatar's presence state and draws an overlay around the original avatar. This cannot be embedded in the `.theme.css` file: Sunbird loads themes and plugins through separate systems.
 
-The status mapping seen in the upstream reference implementation is Online, Idle, Do Not Disturb, Offline and Streaming. The plugin must validate the mapping against the running client before enabling the hook.
+1. Locate Phoenix's Avatar render paths for the running build.
+2. Decode the avatar cell layout, including status and size offsets.
+3. Preserve the original render call and add an overlay only after validating the layout.
+4. Unhook on unload and refuse unsupported builds rather than guessing.
+
+## Runtime debugging
+
+The plugin wrapper now needs to report the real host error instead of replacing it with a generic toast. When the diagnostic package is ready, its toast will say whether the native library was denied, couldn't be downloaded, failed SHA-256 verification, couldn't load, or failed during avatar layout discovery.
 
 ## Reference implementation and licensing
 
@@ -27,13 +33,4 @@ The status mapping seen in the upstream reference implementation is Online, Idle
 - [PhoeCord avatar layout locator](https://github.com/Nanda070/phoecord/blob/main/crates/phoecord-sigs/src/table/elements.rs)
 - [PhoeCord license](https://github.com/Nanda070/phoecord/blob/main/LICENSE) — GPL-3.0.
 
-PhoeCord is a separate mod and its loader hook cannot simply be dropped into Sunbird. It is a technical reference for the avatar/status decoding and ring geometry. A Silverglass port must preserve compatible licensing and be adapted to Sunbird's native plugin ABI.
-
-## Safety and compatibility requirements
-
-- Only hook a closure after the running binary's structural locator reports a unique match.
-- Keep the original render function and call it unchanged.
-- Guard every detour against panics and invalid/unreadable avatar cells; fall back to the original avatar if anything fails.
-- Unhook on plugin unload.
-- If the status byte, render signature or avatar layout cannot be decoded on a Discord update, disable radial status for that build rather than guessing.
-- Test chat, DMs, member list, profile popout, voice list and small avatar sizes separately.
+PhoeCord is a technical reference, not a drop-in Sunbird plugin. Any port must preserve compatible licensing and be adapted to Sunbird's native plugin ABI.
