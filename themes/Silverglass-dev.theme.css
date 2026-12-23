@@ -1,0 +1,553 @@
+/**
+ * Silverglass Dev — Discord Phoenix / Sunbird
+ * Copyright (C) 2026 ACS-Viitorul-Dragomiresti
+ *
+ * Layout rules adapted from Midnight by refact0r (MIT).
+ * Wallpaper shader adapted from discord-rice by Plyxen (GPL-3.0-or-later).
+ * Inter font files are licensed under SIL OFL 1.1; see fonts/OFL.txt.
+ *
+ * @name Silverglass Dev
+ * @description OLED-dark Liquid Glass development build for Discord Phoenix.
+ * @author ACS-Viitorul-Dragomiresti
+ * @version 0.4.1-dev
+ * @source https://github.com/ACS-Viitorul-Dragomiresti/Silverglass
+ * @mode dark
+ * @image Silverglass-wallpaper.jpg
+ * @param bg_4 color #16181d background: panels
+ * @param bg_3 color #1c1f26 background: secondary
+ * @param bg_2 color #23272f background: buttons
+ * @param bg_1 color #2b303b background: buttons, pressed
+ * @param text_1 color #edf0f8 text: brightest
+ * @param text_2 color #bac3ce text: headings
+ * @param text_3 color #929eaa text: normal
+ * @param text_4 color #65717e text: icons and channels
+ * @param text_5 color #3b444e text: muted
+ * @param border color #737f8c borders and hover
+ * @param accent_1 color #b9c5d0 accent: links and text
+ * @param accent_2 color #a4b1bd accent: small elements
+ * @param accent_3 color #8b9aa8 accent: buttons
+ * @param accent_4 color #72818f accent: buttons, hovered
+ * @param accent_5 color #5b6977 accent: buttons, pressed
+ * @param roundness number 1 0..2 corner roundness
+ * @param dim number 0.90 0..1 wallpaper dim
+ * @param blur number 12 0..24 wallpaper blur
+ * @param grain switch off film grain
+ */
+
+/* Midnight's Phoenix semantic token map, with Silverglass neutral accents. */
+:root {
+  --activity-timebar-progress-background: var(--param-accent_2);
+  --app-frame-background: var(--param-bg_3);
+  --app-frame-border: var(--param-border)33;
+  --app-message-embed-secondary-text: var(--param-text_2);
+  --background-accent: var(--param-bg_2);
+  --background-base-low: var(--param-bg_4);
+  --background-base-lower: var(--param-bg_4);
+  --background-base-lowest: var(--param-bg_4);
+  --background-brand: var(--param-accent_2);
+  --background-code: var(--param-bg_3);
+  --background-code-addition: #4ab49433;
+  --background-code-deletion: #da7d9b33;
+  --background-feedback-critical: #da7d9b33;
+  --background-feedback-info: #46aec533;
+  --background-feedback-notification: var(--param-accent_2);
+  --background-feedback-positive: #4ab49433;
+  --background-feedback-warning: #c9ab5633;
+  --background-mod-muted: var(--param-border)1a;
+  --background-mod-normal: var(--param-bg_2);
+  --background-mod-strong: var(--param-bg_1);
+  --background-mod-subtle: var(--param-border)1a;
+  --background-scrim: #000000b2;
+  --background-scrim-lightbox: #000000e6;
+  --background-secondary-alt: var(--param-bg_3);
+  --background-surface-high: var(--param-bg_3);
+  --background-surface-higher: var(--param-bg_3);
+  --background-surface-highest: var(--param-bg_3);
+  --badge-notification-background: var(--param-accent_2);
+  --badge-primary-background: var(--param-accent_2);
+  --badge-primary-border: var(--param-accent_2);
+  --badge-primary-text: var(--param-bg_4);
+  --badge-rare-background: var(--param-accent_2)3d;
+  --badge-rare-border-gradient-start: var(--param-accent_2);
+  --bg-surface-raised: var(--param-bg_3);
+  --border-feedback-critical: var(--param-border)33;
+  --border-focus: var(--param-border)33;
+  --border-muted: var(--param-border)1a;
+  --border-normal: var(--param-border)33;
+  --border-strong: var(--param-border)33;
+  --border-subtle: var(--param-border)33;
+  --button-outline-brand-background-hover: var(--param-accent_2);
+  --button-outline-brand-border-active: var(--param-accent_3);
+  --button-outline-primary-text: var(--param-text_1);
+  --card-background-default: var(--param-bg_3);
+  --card-secondary-bg: var(--param-bg_2);
+  --channel-icon: var(--param-text_4);
+  --channel-text-area-placeholder: var(--param-text_5);
+  --channels-default: var(--param-text_4);
+  --channeltextarea-background: var(--param-border)33;
+  --chart-mono-3: var(--param-accent_2);
+  --chat-background-default: var(--param-bg_3);
+  --chat-input-send-button-active-background: var(--param-accent_2);
+  --chat-text-muted: var(--param-text_5);
+  --checkbox-background-default: var(--param-bg_2);
+  --checkbox-background-hover: var(--param-bg_1);
+  --checkbox-background-selected-default: var(--param-accent_2);
+  --checkbox-background-selected-hover: var(--param-accent_3);
+  --checkbox-border-active: var(--param-border)33;
+  --checkbox-border-default: var(--param-border)33;
+  --checkbox-border-hover: var(--param-border)33;
+  --checkbox-border-selected-default: #ffffff1a;
+  --checkbox-border-selected-hover: #ffffff1a;
+  --checkbox-icon-active: var(--param-bg_4);
+  --content-inventory-media-seekbar-container: var(--param-bg_1);
+  --content-inventory-overlay-text-primary: var(--param-text_2);
+  --content-inventory-overlay-text-secondary: var(--param-text_3);
+  --control-brand-foreground: var(--param-accent_2);
+  --control-critical-primary-background-active: #a8506f;
+  --control-critical-primary-background-default: #ca6e8c;
+  --control-critical-primary-background-hover: #b95f7d;
+  --control-critical-primary-border-active: #ffffff1a;
+  --control-critical-primary-border-default: #ffffff1a;
+  --control-critical-primary-border-hover: #ffffff1a;
+  --control-critical-primary-icon-active: var(--param-bg_4);
+  --control-critical-primary-icon-default: var(--param-bg_4);
+  --control-critical-primary-icon-hover: var(--param-bg_4);
+  --control-critical-primary-text-active: var(--param-bg_4);
+  --control-critical-primary-text-default: var(--param-bg_4);
+  --control-critical-primary-text-hover: var(--param-bg_4);
+  --control-critical-secondary-background-active: var(--param-text_5);
+  --control-critical-secondary-background-default: var(--param-bg_2);
+  --control-critical-secondary-background-hover: var(--param-bg_1);
+  --control-critical-secondary-border-active: var(--param-border)1a;
+  --control-critical-secondary-border-default: var(--param-border)1a;
+  --control-critical-secondary-border-hover: var(--param-border)1a;
+  --control-critical-secondary-icon-active: #da7d9b;
+  --control-critical-secondary-icon-default: #da7d9b;
+  --control-critical-secondary-icon-hover: #da7d9b;
+  --control-critical-secondary-text-active: #da7d9b;
+  --control-critical-secondary-text-default: #da7d9b;
+  --control-critical-secondary-text-hover: #da7d9b;
+  --control-expressive-background-active: var(--param-text_3);
+  --control-expressive-background-default: var(--param-text_1);
+  --control-expressive-background-hover: var(--param-text_2);
+  --control-expressive-border-active: #ffffff1a;
+  --control-expressive-border-default: #ffffff1a;
+  --control-expressive-border-hover: #ffffff1a;
+  --control-expressive-icon-active: var(--param-bg_4);
+  --control-expressive-icon-default: var(--param-bg_4);
+  --control-expressive-icon-hover: var(--param-bg_4);
+  --control-expressive-text-active: var(--param-bg_4);
+  --control-expressive-text-default: var(--param-bg_4);
+  --control-expressive-text-hover: var(--param-bg_4);
+  --control-icon-only-background-active: var(--param-border)33;
+  --control-icon-only-background-hover: var(--param-border)1a;
+  --control-icon-only-border-active: var(--param-border)1a;
+  --control-icon-only-border-hover: var(--param-border)1a;
+  --control-icon-only-icon-active: var(--param-text_3);
+  --control-icon-only-icon-default: var(--param-text_4);
+  --control-icon-only-icon-hover: var(--param-text_3);
+  --control-overlay-primary-background-active: var(--param-text_3);
+  --control-overlay-primary-background-default: var(--param-text_1);
+  --control-overlay-primary-background-hover: var(--param-text_2);
+  --control-overlay-primary-border-active: #ffffff1a;
+  --control-overlay-primary-border-default: #ffffff1a;
+  --control-overlay-primary-border-hover: #ffffff1a;
+  --control-overlay-primary-icon-active: var(--param-bg_4);
+  --control-overlay-primary-icon-default: var(--param-bg_4);
+  --control-overlay-primary-icon-hover: var(--param-bg_4);
+  --control-overlay-primary-text-active: var(--param-bg_4);
+  --control-overlay-primary-text-default: var(--param-bg_4);
+  --control-overlay-primary-text-hover: var(--param-bg_4);
+  --control-overlay-secondary-background-active: #00000066;
+  --control-overlay-secondary-background-default: #00000080;
+  --control-overlay-secondary-background-hover: #00000099;
+  --control-overlay-secondary-border-active: var(--param-border)1a;
+  --control-overlay-secondary-border-default: var(--param-border)1a;
+  --control-overlay-secondary-border-hover: var(--param-border)1a;
+  --control-overlay-secondary-icon-active: var(--param-text_3);
+  --control-overlay-secondary-icon-default: var(--param-text_3);
+  --control-overlay-secondary-icon-hover: var(--param-text_3);
+  --control-overlay-secondary-text-active: var(--param-text_3);
+  --control-overlay-secondary-text-default: var(--param-text_3);
+  --control-overlay-secondary-text-hover: var(--param-text_3);
+  --control-primary-background-active: var(--param-accent_5);
+  --control-primary-background-default: var(--param-accent_3);
+  --control-primary-background-hover: var(--param-accent_4);
+  --control-primary-border-active: #ffffff1a;
+  --control-primary-border-default: #ffffff1a;
+  --control-primary-border-hover: #ffffff1a;
+  --control-primary-icon-active: var(--param-bg_4);
+  --control-primary-icon-default: var(--param-bg_4);
+  --control-primary-icon-hover: var(--param-bg_4);
+  --control-primary-text-active: var(--param-bg_4);
+  --control-primary-text-default: var(--param-bg_4);
+  --control-primary-text-hover: var(--param-bg_4);
+  --control-secondary-background-active: var(--param-text_5);
+  --control-secondary-background-default: var(--param-bg_2);
+  --control-secondary-background-hover: var(--param-bg_1);
+  --control-secondary-border-active: var(--param-border)1a;
+  --control-secondary-border-default: var(--param-border)1a;
+  --control-secondary-border-hover: var(--param-border)1a;
+  --control-secondary-icon-active: var(--param-text_3);
+  --control-secondary-icon-default: var(--param-text_3);
+  --control-secondary-icon-hover: var(--param-text_3);
+  --control-secondary-text-active: var(--param-text_3);
+  --control-secondary-text-default: var(--param-text_3);
+  --control-secondary-text-hover: var(--param-text_3);
+  --datepicker-range-background-default: var(--param-accent_2)66;
+  --datepicker-range-background-hover: var(--param-accent_2)99;
+  --expressive-gradient-blue-start: var(--param-accent_2)73;
+  --gradient-progress-pill-background: var(--param-text_5);
+  --home-background: var(--param-bg_4);
+  --icon-default: var(--param-text_4);
+  --icon-feedback-critical: #ec8dab;
+  --icon-feedback-info: #58bed5;
+  --icon-feedback-positive: #5bc4a3;
+  --icon-feedback-warning: var(--param-accent_2);
+  --icon-link: var(--param-text_4);
+  --icon-muted: var(--param-text_4);
+  --icon-status-dnd: #da7d9b;
+  --icon-status-idle: #c9ab56;
+  --icon-status-offline: var(--param-text_4);
+  --icon-status-online: #4ab494;
+  --icon-strong: var(--param-text_3);
+  --icon-subtle: var(--param-text_4);
+  --icon-voice-muted: var(--param-accent_2);
+  --input-background-default: var(--param-bg_3);
+  --input-background-error-default: #da7d9b19;
+  --input-border-active: var(--param-accent_2);
+  --input-border-default: var(--param-border)1a;
+  --input-border-error-default: #da7d9b;
+  --input-border-hover: var(--param-border)33;
+  --input-placeholder-text-default: var(--param-text_5);
+  --input-text-default: var(--param-text_3);
+  --input-text-error-default: var(--param-text_3);
+  --interactive-accent-background-hover: var(--param-accent_2);
+  --interactive-accent-background-selected: var(--param-accent_2);
+  --interactive-background-active: var(--param-border)33;
+  --interactive-background-hover: var(--param-border)1a;
+  --interactive-background-selected: var(--param-border)33;
+  --interactive-icon-active: var(--param-text_3);
+  --interactive-icon-default: var(--param-text_4);
+  --interactive-icon-hover: var(--param-text_3);
+  --interactive-muted: var(--param-text_5);
+  --interactive-text-active: var(--param-text_3);
+  --interactive-text-default: var(--param-text_4);
+  --interactive-text-hover: var(--param-text_3);
+  --mention-background: var(--param-accent_2)19;
+  --mention-foreground: var(--param-accent_1);
+  --message-background-hover: #0000001a;
+  --message-highlight-background-default: var(--param-accent_2)29;
+  --message-highlight-background-hover: var(--param-accent_2)1f;
+  --message-mentioned-background-default: var(--param-accent_2)19;
+  --message-mentioned-background-hover: var(--param-accent_2)0d;
+  --mobile-legacy-button-secondary-border-default: var(--param-accent_2);
+  --mobile-voice-message-recording-lock-background-active: var(--param-accent_2);
+  --modal-background: var(--param-bg_4);
+  --modal-footer-background: var(--param-bg_4);
+  --nitro-tab-gradient-inner-ring: var(--param-accent_2)80;
+  --nitro-tab-gradient-outer-ring: var(--param-accent_2)00;
+  --notice-background-critical: var(--param-bg_3);
+  --notice-background-info: #339eb5;
+  --notice-background-positive: #37a585;
+  --notice-background-warning: #b99b46;
+  --notice-text-critical: var(--param-bg_4);
+  --notice-text-info: var(--param-bg_4);
+  --notice-text-positive: var(--param-bg_4);
+  --notice-text-warning: var(--param-bg_4);
+  --polls-victor-fill: #4ab49419;
+  --polls-voted-fill: var(--param-accent_2)19;
+  --progressbar-indicator-background: var(--param-accent_2);
+  --progressbar-track-background: var(--param-bg_2);
+  --quest-home-tab-gradient-blurple-center: var(--param-accent_2);
+  --quest-home-tab-gradient-blurple-inner: var(--param-accent_2)80;
+  --quest-home-tab-gradient-blurple-outer: var(--param-accent_2)00;
+  --quest-home-tab-gradient-indigo-center: var(--param-accent_2);
+  --radio-background-active: var(--param-bg_1);
+  --radio-background-default: var(--param-bg_2);
+  --radio-background-hover: var(--param-bg_1);
+  --radio-background-selected-default: var(--param-accent_2);
+  --radio-background-selected-hover: var(--param-accent_3);
+  --radio-border-active: var(--param-border)33;
+  --radio-border-default: var(--param-border)33;
+  --radio-border-hover: var(--param-border)33;
+  --radio-border-selected-default: #ffffff1a;
+  --radio-border-selected-hover: #ffffff1a;
+  --radio-foreground-active: var(--param-accent_2);
+  --radio-thumb-background-active: var(--param-bg_4);
+  --reaction-background-active: var(--param-border)33;
+  --reaction-background-default: var(--param-border)1a;
+  --reaction-background-hover: var(--param-border)33;
+  --reaction-background-reacted-default: var(--param-accent_2)33;
+  --reaction-background-reacted-hover: var(--param-accent_2)4d;
+  --reaction-border-active: var(--param-border)33;
+  --reaction-border-default: var(--param-border)1a;
+  --reaction-border-hover: var(--param-border)1a;
+  --reaction-border-reacted-default: var(--param-accent_2);
+  --reaction-text-active: var(--param-text_2);
+  --reaction-text-default: var(--param-text_3);
+  --reaction-text-hover: var(--param-text_2);
+  --reaction-text-reacted-default: var(--param-text_1);
+  --redesign-input-control-selected: var(--param-accent_2);
+  --scrollbar-auto-thumb: var(--param-bg_1);
+  --scrollbar-auto-track: #00000000;
+  --scrollbar-thin-thumb: var(--param-bg_1);
+  --scrollbar-thin-track: #00000000;
+  --slider-indicator-background: var(--param-accent_2);
+  --slider-track-background: var(--param-bg_2);
+  --spine-default: var(--param-text_5);
+  --standard-tab-gradient-center: var(--param-accent_2);
+  --standard-tab-gradient-inner-ring: var(--param-accent_2)80;
+  --standard-tab-gradient-outer-ring: var(--param-accent_2)00;
+  --status-danger: #da7d9b;
+  --status-online: #4ab494;
+  --status-positive: #4ab494;
+  --status-positive-background: #4ab494;
+  --status-speaking: #4ab494;
+  --status-warning: #c9ab56;
+  --switch-background-default: var(--param-bg_2);
+  --switch-background-hover: var(--param-bg_2);
+  --switch-background-selected-default: var(--param-accent_2);
+  --switch-background-selected-hover: var(--param-accent_2);
+  --switch-border-default: var(--param-border)33;
+  --switch-border-hover: var(--param-border)33;
+  --switch-border-selected-default: var(--param-border)1a;
+  --switch-border-selected-hover: var(--param-border)33;
+  --switch-thumb-background-default: #ffffff;
+  --switch-thumb-background-selected-default: #ffffff;
+  --switch-thumb-icon-active: var(--param-accent_2);
+  --text-brand: var(--param-accent_1);
+  --text-default: var(--param-text_3);
+  --text-feedback-critical: #ec8dab;
+  --text-feedback-info: var(--param-accent_1);
+  --text-feedback-positive: #5bc4a3;
+  --text-feedback-warning: #d9bb66;
+  --text-link: var(--param-accent_1);
+  --text-muted: var(--param-text_4);
+  --text-overlay-light: var(--param-bg_4);
+  --text-status-dnd: #da7d9b;
+  --text-status-idle: #c9ab56;
+  --text-status-offline: var(--param-text_4);
+  --text-status-online: #4ab494;
+  --text-strong: var(--param-text_2);
+  --text-subtle: var(--param-text_4);
+  --textbox-markdown-syntax: var(--param-text_4);
+  --togglebutton-background-selected: var(--param-accent_2)29;
+  --togglebutton-background-selected-hover: var(--param-accent_2)3d;
+  --togglebutton-border-active: var(--param-accent_2)d6;
+  --togglebutton-border-selected: var(--param-accent_2);
+  --user-profile-background-hover: var(--param-border)1a;
+  --user-profile-border: var(--param-border)33;
+  --user-profile-note-background-focus: var(--param-bg_4);
+  --user-profile-overlay-background: var(--param-bg_4);
+  --user-profile-overlay-background-hover: var(--param-border)1a;
+  --user-profile-toolbar-background: var(--param-bg_3);
+  --user-profile-toolbar-border: var(--param-border)33;
+  --white: var(--param-bg_4);
+}
+
+:root {
+  --midnight-text-0: var(--param-bg_4);
+  --midnight-text-1: var(--param-text_1);
+  --midnight-bg-3: rgba(28, 31, 38, 0.82);
+  --midnight-bg-4: rgba(22, 24, 29, 0.91);
+  --midnight-accent-2: var(--param-accent_2);
+  --midnight-accent-3: var(--param-accent_3);
+  --midnight-accent-4: var(--param-accent_4);
+  --midnight-border: rgba(190, 201, 214, 0.20);
+  --radius-scale: var(--param-roundness);
+}
+
+/* Bundled Inter family; the font loader uses each file's intrinsic weight. */
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Regular.ttf"); }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Medium.ttf"); }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-SemiBold.ttf"); }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Bold.ttf"); }
+@font-face { font-family: "gg sans"; src: local("Inter"); }
+
+/* Color emoji are supplied by the operating system's emoji fallback.
+   Apple's Color Emoji font is proprietary and is not bundled here. */
+
+
+/* The element rules. */
+/* One file per weight: a variable font is drawn at its default weight alone, which is 300 for Figtree. */
+@font-face { font-family: "Figtree"; src: url("fonts/Figtree-Regular.ttf"); }
+@font-face { font-family: "Figtree"; src: url("fonts/Figtree-Medium.ttf"); }
+@font-face { font-family: "Figtree"; src: url("fonts/Figtree-SemiBold.ttf"); }
+@font-face { font-family: "Figtree"; src: url("fonts/Figtree-Bold.ttf"); }
+@font-face { font-family: "Figtree"; src: url("fonts/Figtree-ExtraBold.ttf"); }
+@font-face { font-family: "gg sans"; src: local("Figtree"); }
+
+/* Window backdrop. Midnight's backdrop (bg-3) is lighter than its panels (bg-4). */
+#workspace { background: rgba(0, 0, 0, var(--param-dim)); }
+
+/* The panel look: every region is its own rounded, outlined panel on the backdrop. Discord clips what is inside to the rounded corners only when both axes clip. */
+#rail-nav > #rail,
+#sidebar-nav,
+#chat-pane,
+#forum-page,
+#thread-header,
+#member-list-aside,
+#friends-tab-panel,
+#friends-active-now,
+#dm-profile-aside,
+#channel-header,
+#friends-main > #el {
+  background: var(--midnight-bg-4);
+  border: 1px solid var(--midnight-border);
+  border-radius: 16px;
+  overflow: clip;
+}
+
+/* Discord's top bar stays (Windows puts its window buttons in it), on the backdrop. */
+#title-bar { background: transparent; border-width: 0; }
+
+/* 12px around everything and between the rail, the channel list and the content, which are one row; the top bar is the space above them. Discord starts the channel list's slot 1px below the row and clips the list to it, so the rail and the content start 1px down too. */
+#app-body { padding-left: 12px; padding-right: 12px; padding-bottom: 12px; }
+
+/* Server rail. Discord sizes its slot from the window's height, not the body's, so it runs on behind the user panel and cannot be resized; the panel is drawn on the inner element and its padding ends it level with the channel list, 12px above the user panel. Its first icon stands 12px off the top, as off the sides. */
+#rail-nav { padding-top: 1px; padding-bottom: 32.25px; }
+#rail-nav > #rail { padding-top: 12px; }
+
+/* Its icons stand 12px off the panel's sides, as on the web. Discord lays every row out 72px wide from the inside of the panel's left border, so the rows are 64px (the icon's 40 and 12 twice) and the panel is those and its borders. `max-width` leaves the short divider alone. Discord starts an open folder's servers 12px left of its 48px box; here they start 8px left of it. */
+#rail-nav { width: 66px; }
+#rail-list > div, #rail-list > div > div:not([id]) { max-width: 64px; }
+#home, #guild, #folder, #rail-add, #rail-discover { width: 64px; }
+#folder-items { left: 4px; }
+
+/* The 72x16 fade Discord draws at the bottom of the rail; with the rail as a panel it shows as a dark strip under the panel's bottom border. */
+#rail-nav > div:nth-child(4) { display: none; }
+/* The layer the rail's scrollbar is drawn on covers all of #rail-nav, past the panel drawn on #rail; this keeps it inside the panel and clear of its corners. */
+#rail-nav > div:nth-child(3) { top: 16px; bottom: 48px; right: 3px; }
+
+/* Channel sidebar. Discord runs its slot to the bottom under its floating user panel, and pads the list (#channels) by the panel's height, so the list ends above the panel in every state: idle, in a call, with a quest card. As an absolute box 15px up from the slot's bottom, the list ends 12px above the panel, level with the rail. Its slot starts 73px in whatever the rail's width, so 5px more leaves the 12px gap; the 12px to the chat comes off its right (a margin on the content area is laid out twice for two frames after a channel switch). Its width is whatever the user dragged it to; `width: auto` lets `right` apply. */
+#sidebar-nav { position: absolute; top: 0; bottom: 15.25px; left: 5px; right: 12px; width: auto; height: auto; }
+
+/* Discord's own frame around the channel list's slot: a border on its left and top, painted by #app-body itself, which would show in the gap. */
+#app-body > ::box { border-width: 0; }
+
+/* The panel is drawn in two halves, since the sidebar runs on below the list. The top half is an added box over the sidebar's upper half, behind the header, the banner and the top of the list; the bottom half is the list's own box, which covers the top half's open end and ends with the list. The sidebar keeps a transparent border, so the halves line up with its edges. */
+#sidebar-nav { background: transparent; border-color: transparent; }
+#sidebar-nav::before { content: ""; position: absolute; top: -1px; left: -1px; right: -1px; height: 50%; background: var(--midnight-bg-4); border: 1px solid var(--midnight-border); border-bottom-width: 0; border-radius: 16px; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+#sidebar-nav > #channels { margin-left: -1px; margin-right: -1px; }
+#sidebar-nav > #channels > div { background: var(--midnight-bg-4); border: 1px solid var(--midnight-border); border-top-width: 0; border-radius: 16px; border-top-left-radius: 0; border-top-right-radius: 0; overflow: clip; }
+/* Discord pads the DM list 4px less than a server's, so it moves up by that; its top border takes the place of the line under the search bar it now covers. */
+#sidebar-nav > #channels > #dm-list-box { position: relative; top: -4px; border-top-width: 1px; }
+
+/* Server banner. Discord sizes the two pictures behind the header row (a blurred copy of the banner, a shade) from the width the list was dragged to, so they cover the panel's right border: it is drawn again below the curve, on the panel's color since the border's is translucent. */
+#guild-header-row::after { content: ""; position: absolute; top: 14px; bottom: 0; right: -1px; width: 1px; background: var(--midnight-bg-4); border-width: 0 1px 0 0; border-color: var(--midnight-border); }
+/* The full banner sits under the list, whose box hid it. The list's box is now drawn only from its middle down, where the top half's box ends further down, so the halves still meet. */
+#channel-list-drop { background: transparent; border-color: transparent; }
+#channel-list-drop::before { content: ""; position: absolute; top: 50%; bottom: -1px; left: -1px; right: -1px; background: var(--midnight-bg-4); border: 1px solid var(--midnight-border); border-top-width: 0; border-radius: 16px; border-top-left-radius: 0; border-top-right-radius: 0; }
+
+/* At the top of the list the header row is the fourth layer; this removes Discord's own light line along its top. */
+#sidebar-nav > div > div:nth-child(4) { border-top-width: 0; }
+
+/* User panel: under the rail and the channel list (Midnight with 'small user panel' off), placed by Discord 8px inside the body's padding, which `left` and `bottom` take back. Discord sizes it from the channel list too, but ends it 16px short of the list's slot, which is 12px wider than the list. So the panel is drawn by an added first child, which reaches 4px further and follows the list when it is resized, in place of the frame Discord outlines it with (the quest banner's wrapper, or on older builds an unnamed child); what it holds widens the same 4px, the quest banner's card too. The panel keeps a border of its own, unseen: Discord sizes the rail's slot from it. */
+#user-panels { left: -8px; bottom: -8px; background: transparent; border: 1px solid transparent; }
+#user-panels::before { content: ""; position: absolute; inset: -1px -5px -1px -1px; background: var(--midnight-bg-4); border: 1px solid var(--midnight-border); border-radius: 16px; }
+#user-panels > div:not(#account-row) { border-width: 0; }
+#user-panels > div, #user-panels > div[id]:not(#account-row) > div { margin-right: -4px; }
+
+/* Content area: the wrappers that painted one flat background become transparent, so the backdrop shows in the gaps. The 12px between them and the channel list is taken off the list (`right` on #sidebar-nav): a margin here is laid out twice for two frames after each channel switch, and the chat jumped. The inner one is the column holding the header and the chat row, which gets the 12px between them (the header's own slot is fixed at 49px, so a margin on the header does nothing). */
+#app-body > div > div:not([id]) { background: transparent; border-width: 0; margin-top: 1px; }
+#app-body > div > div:not([id]) > div:not([id]):nth-child(1) { background: transparent; gap: 12px; }
+
+/* The DM profile stands 12px off the chat. */
+#side-panel-dm-profile { margin-left: 12px; }
+
+/* The member list's slot stands 1px off the chat; 11px more makes the 12px gap, and `width: auto` keeps its right edge at the window's padding. */
+#member-list-aside { width: auto; margin-left: 11px; }
+/* The forum sits lower than the chat by the content's top margin; placed in its slot, it starts 12px under the header and keeps its bottom. */
+#forum-page { position: absolute; top: -1px; bottom: 0; left: 0; right: 0; width: auto; height: auto; }
+/* A thread or forum post open beside the chat: its header and chat become two panels with the 12px gap, like the channel's; the pane's own fill would show in the gap. Its slot (no ID) paints the panel color and stands 1px inside the content's edges, and 9px off the forum; without its padding and with 4px on the left, the panels line up with the rest. */
+#app-body > div > div > div > div:not([id]) > div:not([id]):nth-child(2) { background: transparent; padding: 0 0 0 4px; border-width: 0; }
+#thread-pane { gap: 12px; background: transparent; }
+
+/* The input's box is rendered by a component, which gives it no position: it is the container without an ID that is not the third child, the empty slot for the typing row. */
+/* Chat input: radius 12 (its fill already comes from the color theme). */
+#composer-area > div:not([id]):not(:nth-child(3)), #composer-area > div:not([id]):not(:nth-child(3)) > div:nth-child(2) { border-radius: 12px; }
+
+/* Friends page: header, people column and Active Now as panels. The page's own fills become transparent so the backdrop shows in the gaps. */
+#friends-main, #friends-main > div:nth-child(2) { background: transparent; }
+/* `el` is the header: its only ID since 2.0.101652. It takes no margin. */
+#friends-main { gap: 12px; }
+#friends-active-now { margin-left: 12px; }
+
+/* APP tag in the member list and OFFICIAL tag in the DM list: accent instead of blurple, dark text and check mark. */
+#member-app-tag, #dm-official { background: var(--midnight-accent-2); color: var(--midnight-text-0); }
+#member-app-tag svg, #dm-official svg { color: var(--midnight-text-0); }
+
+/* New-messages bar: floating as in Midnight. Discord pins it to the top edge of the chat with only its bottom corners rounded, which pokes out of the chat panel's rounded top; here it sits 8px down with all four corners rounded. Midnight colors it accent-3, and the Mark As Read button darkens to accent-4 under the pointer. */
+/* The banner over the server a newcomer must finish joining ("You must complete a few more steps…"): a panel, its left edge in line with the channel list's (which stands that far into its slot). Since 2.0.101652 its only ID is `el`, in a slot of fixed height that ignores its margins, so it is stretched inside the slot. No gap under it: one on the box that stacks the slot over the page stays when there is no banner. */
+#app-body > * > #el { border: 1px solid var(--midnight-border); border-radius: 16px; position: absolute; inset: 0 0 0 5.5px; width: auto; height: auto; }
+
+#new-messages-bar-controls { top: 8px; }
+#new-messages-bar-controls::box { background: var(--midnight-accent-3); border-radius: 8px; }
+#mark-as-read:hover { background: var(--midnight-accent-4); }
+
+/* The theme's `white` is dark (it sits on accent fills, such as the home button's logo). The server name over a banner uses it too and has to stay light. */
+#guild-header > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) #mana-text { color: var(--midnight-text-1); }
+
+/* Its chevron likewise. (The name's and badge's soft shadows are copies under other containers and must keep their own colors.) */
+#guild-header > div:nth-child(3) svg { color: var(--midnight-text-1); }
+
+
+/* Silverglass panel finish: Midnight geometry, with translucency over the dimmed shader. */
+#chat-pane, #sidebar-nav, #member-list-aside, #friends-active-now,
+#friends-tab-panel, #dm-profile-aside, #thread-header, #forum-page {
+  border-color: rgba(190, 201, 214, 0.20);
+}
+
+/* Dark floating composer with a restrained glass edge. */
+#composer-backing {
+  background: rgba(16, 19, 24, 0.92);
+  border: 1px solid rgba(190, 201, 214, 0.20);
+  border-radius: 14px;
+}
+
+/* Subtle silver surface feedback; no bright white hover slabs. */
+#chat-item > #msg { background-tint: #c5d0dc0b; }
+#chat-item:hover > #msg { background-tint: #c5d0dc12; }
+
+@shader background {
+fn silverglass_noise(p: vec2f) -> f32 {
+   var q = fract(vec3f(p.x, p.y, p.x) * 0.1031);
+   q = q + dot(q, vec3f(q.y, q.z, q.x) + 33.33);
+   return fract((q.x + q.y) * q.z);
+}
+
+fn silverglass_picture(pos: vec2f) -> vec3f {
+   let uv = sunbird_cover(pos);
+   let radius = sunbird.param.blur * sunbird.scale;
+   if (radius < 0.5) {
+      return sunbird_image(uv).rgb;
+   }
+   // how far one window pixel is in the picture, then two rings of six samples around the middle
+   let size = sunbird_image_size();
+   let step = 1.0 / (size * max(sunbird.resolution.x / size.x, sunbird.resolution.y / size.y));
+   var sum = sunbird_image(uv).rgb;
+   for (var i = 0; i < 6; i++) {
+      let a = f32(i) * 1.0471976;
+      let near = vec2f(cos(a), sin(a)) * radius * 0.5;
+      let far = vec2f(cos(a + 0.5235988), sin(a + 0.5235988)) * radius;
+      sum = sum + sunbird_image(uv + near * step).rgb + sunbird_image(uv + far * step).rgb;
+   }
+   return sum / 13.0;
+}
+
+@fragment
+fn main(@builtin(position) pos: vec4f) -> @location(0) vec4f {
+   let p = pos.xy / sunbird.resolution;
+   var color = silverglass_picture(pos.xy);
+
+   // shade: darker around the top right, then towards the edges
+   let sky = 0.4 * (1.0 - clamp(length((p - vec2f(0.7, 0.0)) / vec2f(0.6, 0.8)), 0.0, 1.0));
+   let edge = 0.45 * clamp((length((p - vec2f(0.6, 0.4)) / 0.8485281) - 0.35) / 0.65, 0.0, 1.0);
+   color = color * (1.0 - sky) * (1.0 - edge);
+
+   // grain: the same for a pixel every frame, so it does not flicker
+   let grain = (silverglass_noise(floor(pos.xy / sunbird.scale)) - 0.5) * 0.035 * sunbird.param.grain;
+   return vec4f(clamp(color + grain, vec3f(0.0), vec3f(1.0)), 1.0);
+}
+}
