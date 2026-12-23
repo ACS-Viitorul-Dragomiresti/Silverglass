@@ -1,5 +1,9 @@
 name: Radial Status native plugin
 
+concurrency:
+  group: radial-status-main
+  cancel-in-progress: true
+
 on:
   push:
     branches: [main]
@@ -23,6 +27,8 @@ jobs:
       sha256: ${{ steps.native.outputs.sha256 }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Install the pinned nightly toolchain
         run: rustup toolchain install nightly-2026-11-20 --profile minimal --component rust-src --component clippy --target x86_64-unknown-linux-gnu --target wasm32-unknown-unknown
       - name: Check, test and build
@@ -42,16 +48,30 @@ jobs:
             "$RUNNER_TEMP/radial-status/radial-status-linux-x86_64.so"
           sha=$(sha256sum "$RUNNER_TEMP/radial-status/radial-status-linux-x86_64.so" | cut -d' ' -f1)
           echo "sha256=$sha" >> "$GITHUB_OUTPUT"
-      - name: Create development release
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Publish native library to the repository
         run: |
-          gh release view radial-status-dev >/dev/null 2>&1 || \
-            gh release create radial-status-dev --target "$GITHUB_SHA" \
-              --title "Radial Status development build" \
-              --notes "Experimental Linux x86-64 Sunbird native plugin. Not a stable release."
-          gh release upload radial-status-dev \
-            "$RUNNER_TEMP/radial-status/radial-status-linux-x86_64.so" --clobber
+          set -euo pipefail
+          mkdir -p radial-status/artifacts
+          install -m 644 "$RUNNER_TEMP/radial-status/radial-status-linux-x86_64.so" \
+            radial-status/artifacts/radial-status-linux-x86_64.so
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add radial-status/artifacts/radial-status-linux-x86_64.so
+          if git diff --cached --quiet; then
+            echo "Native library is unchanged; no repository commit needed."
+            exit 0
+          fi
+          git commit -m "build: publish Linux x86-64 RadialStatus native library"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:refs/heads/main; then
+              exit 0
+            fi
+            sleep "$attempt"
+          done
+          echo "Could not publish native library after five attempts." >&2
+          exit 1
 
   wasm:
     name: Package Sunbird plugin
@@ -77,17 +97,12 @@ jobs:
           cargo +nightly-2026-11-20 install --locked --git https://github.com/sunbird-tools/sunbird --rev "$rev" plugin-pack
       - name: Package native-backed plugin
         env:
-          RADIAL_STATUS_NATIVE_LINUX_X86_64_URL: https://github.com/ACS-Viitorul-Dragomiresti/Silverglass/releases/download/radial-status-dev/radial-status-linux-x86_64.so
+          RADIAL_STATUS_NATIVE_LINUX_X86_64_URL: https://raw.githubusercontent.com/ACS-Viitorul-Dragomiresti/Silverglass/main/radial-status/artifacts/radial-status-linux-x86_64.so
           RADIAL_STATUS_NATIVE_LINUX_X86_64_SHA256: ${{ needs.native.outputs.sha256 }}
         run: |
           set -euo pipefail
           plugin-pack radial-status --out radial-status/dist
           test -s radial-status/dist/radial-status.wasm
-      - name: Publish development WASM
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release upload radial-status-dev radial-status/dist/radial-status.wasm --clobber
       - uses: actions/upload-artifact@v4
         with:
           name: silverglass-radial-status-dev
