@@ -3,6 +3,7 @@
 //! The renderer and style-layout discovery are based on PhoeCord's GPL-3.0
 //! RadialStatus implementation. This plugin uses Sunbird's own native API,
 //! managed hook lifecycle, and per-build code index. It does not install a
+//! second loader or LD_PRELOAD shim; the ABI is restricted to Sunbird v1.
 //! second loader or LD_PRELOAD shim.
 
 #![allow(clippy::missing_safety_doc)]
