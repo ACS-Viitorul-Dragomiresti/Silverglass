@@ -1,0 +1,93 @@
+name: Radial Status native plugin
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "radial-status/**"
+      - ".github/workflows/radial-status.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PLUGIN: radial-status
+  BINARYEN: version_133
+
+jobs:
+  native:
+    name: Build native Linux x86-64 library
+    runs-on: ubuntu-latest
+    outputs:
+      sha256: ${{ steps.native.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install stable Rust
+        run: rustup toolchain install stable --profile minimal --component clippy --target x86_64-unknown-linux-gnu
+      - name: Check, test and build
+        id: native
+        working-directory: radial-status/native
+        run: |
+          set -euo pipefail
+          cargo +stable clippy --all-targets -- -D warnings
+          cargo +stable test
+          cargo +stable build --release --target x86_64-unknown-linux-gnu
+          mkdir -p "$RUNNER_TEMP/radial-status"
+          cp target/x86_64-unknown-linux-gnu/release/libsilverglass_radial_status_native.so \
+            "$RUNNER_TEMP/radial-status/radial-status-linux-x86_64.so"
+          sha=$(sha256sum "$RUNNER_TEMP/radial-status/radial-status-linux-x86_64.so" | cut -d' ' -f1)
+          echo "sha256=$sha" >> "$GITHUB_OUTPUT"
+      - name: Create development release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view radial-status-dev >/dev/null 2>&1 || \
+            gh release create radial-status-dev --target "$GITHUB_SHA" \
+              --title "Radial Status development build" \
+              --notes "Experimental Linux x86-64 Sunbird native plugin. Not a stable release."
+          gh release upload radial-status-dev \
+            "$RUNNER_TEMP/radial-status/radial-status-linux-x86_64.so" --clobber
+
+  wasm:
+    name: Package Sunbird plugin
+    needs: native
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the pinned plugin toolchain
+        run: rustup toolchain install
+      - name: Install wasm-opt
+        run: |
+          cd "$RUNNER_TEMP"
+          name="binaryen-$BINARYEN-x86_64-linux.tar.gz"
+          curl -fsSLO "https://github.com/WebAssembly/binaryen/releases/download/$BINARYEN/$name"
+          curl -fsSLO "https://github.com/WebAssembly/binaryen/releases/download/$BINARYEN/$name.sha256"
+          sha256sum -c "$name.sha256"
+          tar xzf "$name"
+          echo "$RUNNER_TEMP/binaryen-$BINARYEN/bin" >> "$GITHUB_PATH"
+      - name: Install plugin-pack
+        run: |
+          rev=$(grep -oP 'sunbird-sdk = .*rev = "\K[a-f0-9]+' radial-status/Cargo.toml)
+          cd "$RUNNER_TEMP"
+          cargo install --locked --git https://github.com/sunbird-tools/sunbird --rev "$rev" plugin-pack
+      - name: Package native-backed plugin
+        env:
+          RADIAL_STATUS_NATIVE_LINUX_X86_64_URL: https://github.com/ACS-Viitorul-Dragomiresti/Silverglass/releases/download/radial-status-dev/radial-status-linux-x86_64.so
+          RADIAL_STATUS_NATIVE_LINUX_X86_64_SHA256: ${{ needs.native.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          plugin-pack radial-status --out radial-status/dist
+          test -s radial-status/dist/radial-status.wasm
+      - name: Publish development WASM
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload radial-status-dev radial-status/dist/radial-status.wasm --clobber
+      - uses: actions/upload-artifact@v4
+        with:
+          name: silverglass-radial-status-dev
+          path: |
+            radial-status/dist/radial-status.wasm
+            radial-status/native/target/x86_64-unknown-linux-gnu/release/libsilverglass_radial_status_native.so
+          if-no-files-found: error
