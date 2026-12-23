@@ -13,7 +13,8 @@
  * @source https://github.com/ACS-Viitorul-Dragomiresti/Silverglass
  * @mode dark
  * @image Silverglass-wallpaper.jpg
- * @param blur number 12 0..24 Wallpaper blur
+ * @param blur number 15 0..24 Wallpaper blur
+ * @param dim number 0.56 0..1 Wallpaper dim
  * @param grain switch off Film grain
  * @param bg_4 color #16181d background: panels
  * @param bg_3 color #1c1f26 background: secondary
@@ -28,7 +29,6 @@
  * @param accent_1 color #b9c5d0 accent: links and text
  * @param accent_2 color #a4b1bd accent: small elements
  * @param accent_3 color #8b9aa8 accent: buttons
- * @param accent_4 color #72818f accent: buttons, hovered
  */
 
 /* Sunbird's shader parameter uniform is capped at 16 entries. Keep blur and grain first: the WGSL background shader requires both. */
@@ -347,11 +347,11 @@
 :root {
   --midnight-text-0: var(--param-bg_4);
   --midnight-text-1: var(--param-text_1);
-  --midnight-bg-3: rgba(22, 25, 32, 0.58);
-  --midnight-bg-4: rgba(10, 12, 17, 0.70);
+  --midnight-bg-3: rgba(8, 11, 16, 0.24);
+  --midnight-bg-4: rgba(8, 11, 16, 0.36);
   --midnight-accent-2: var(--param-accent_2);
   --midnight-accent-3: var(--param-accent_3);
-  --midnight-accent-4: var(--param-accent_4);
+  --midnight-accent-4: #62778b;
   --midnight-border: rgba(190, 201, 214, 0.25);
   --radius-scale: 1;
 }
@@ -366,39 +366,62 @@
 
 /* Unicode emoji use the OS emoji fallback; install noto-fonts-emoji on CachyOS. */
 
-/* Translucent semantic surfaces: Midnight's original opaque tokens were hiding the shader.
-   These values keep the OLED graphite tint while allowing the blurred wallpaper through. */
+/* Silverglass surfaces follow Discord Rice's proven Sunbird model:
+   the wallpaper is a separate shader layer; app surfaces must stay transparent. */
 :root {
-  --background-accent: rgba(26, 31, 40, 0.48);
-  --background-base-low: rgba(10, 12, 17, 0.52);
-  --background-base-lower: rgba(7, 9, 13, 0.60);
-  --background-base-lowest: rgba(5, 6, 9, 0.68);
-  --background-secondary-alt: rgba(17, 21, 29, 0.46);
-  --background-surface-high: rgba(17, 21, 29, 0.48);
-  --background-surface-higher: rgba(20, 24, 33, 0.54);
-  --background-surface-highest: rgba(23, 28, 38, 0.60);
-  --bg-surface-raised: rgba(17, 21, 29, 0.54);
-  --background-code: rgba(11, 14, 19, 0.70);
-  --background-mod-normal: rgba(26, 31, 40, 0.38);
-  --background-mod-strong: rgba(34, 40, 51, 0.50);
-  --background-mod-subtle: rgba(190, 201, 214, 0.055);
-  --background-mod-muted: rgba(190, 201, 214, 0.035);
-  --card-background-default: rgba(12, 15, 21, 0.48);
-  --card-secondary-bg: rgba(20, 25, 34, 0.42);
-  --chat-background-default: rgba(6, 8, 12, 0.24);
-  --home-background: rgba(7, 9, 13, 0.52);
-  --channeltextarea-background: rgba(8, 11, 16, 0.62);
-  --input-background-default: rgba(13, 17, 24, 0.58);
-  --modal-background: rgba(7, 9, 13, 0.82);
-  --modal-footer-background: rgba(7, 9, 13, 0.82);
-  --user-profile-overlay-background: rgba(7, 9, 13, 0.58);
-  --user-profile-toolbar-background: rgba(14, 18, 25, 0.58);
+  /* Legacy Phoenix surface names read by several components. */
+  --bg-primary: #080b1000;
+  --bg-secondary: #080b1014;
+  --bg-tertiary: #080b1026;
+  --bg-elevated: #111722f2;
+  --text-normal: #d7dfe7;
+  --ui-border-color: #c6d2df29;
+  --accent-color: var(--param-accent_2);
+  --background-modifier-hover: #d8e2ee10;
+  --background-modifier-active: #d8e2ee1a;
+  --background-modifier-selected: #d8e2ee24;
+
+  /* Modern Phoenix semantic surfaces: near-black tint with low alpha. */
+  --background-accent: #d8e2ee12;
+  --background-base-low: #080b1014;
+  --background-base-lower: #080b101c;
+  --background-base-lowest: #080b1026;
+  --background-secondary-alt: #0b0f1718;
+  --background-surface-high: #0b0f172b;
+  --background-surface-higher: #0b0f1738;
+  --background-surface-highest: #0b0f1748;
+  --bg-surface-raised: #0b0f1738;
+  --background-code: #090d14b8;
+  --background-mod-normal: #d8e2ee14;
+  --background-mod-strong: #d8e2ee24;
+  --background-mod-subtle: #d8e2ee0c;
+  --background-mod-muted: #d8e2ee08;
+  --card-background-default: #0b10194a;
+  --card-secondary-bg: #0d121d38;
+  --chat-background-default: #080b1000;
+  --home-background: #080b1018;
+  --channeltextarea-background: #d8e2ee0c;
+  --input-background-default: #0d121d48;
+
+  /* Keep transient overlays readable and menus intentionally opaque. */
+  --modal-background: #090d15ed;
+  --modal-footer-background: #090d15ed;
+  --user-profile-overlay-background: #090d15c9;
+  --user-profile-toolbar-background: #111722cc;
+  --border-normal: #c6d2df29;
+  --border-subtle: #c6d2df1c;
+  --border-strong: #c6d2df42;
+  --border-muted: #c6d2df18;
+  --app-frame-border: #c6d2df29;
+  --scrollbar-auto-thumb: #aab8c766;
+  --scrollbar-thin-thumb: #aab8c766;
 }
 
+/* The workspace is the dimming veil above the shader and below the app. */
 /* The element rules. */
 
 /* Window backdrop. Midnight's backdrop (bg-3) is lighter than its panels (bg-4). */
-#workspace { background: transparent; }
+#workspace { background: rgba(0, 0, 0, var(--param-dim)); }
 
 /* The panel look: every region is its own rounded, outlined panel on the backdrop. Discord clips what is inside to the rounded corners only when both axes clip. */
 #rail-nav > #rail,
@@ -512,7 +535,7 @@
 #guild-header > div:nth-child(3) svg { color: var(--midnight-text-1); }
 
 
-/* Silverglass panel finish: Midnight geometry, with translucency over the wallpaper shader. */
+/* Silverglass panel finish: Midnight floating geometry over the dimmed, blurred wallpaper. */
 #chat-pane, #sidebar-nav, #member-list-aside, #friends-active-now,
 #friends-tab-panel, #dm-profile-aside, #thread-header, #forum-page {
   border-color: rgba(190, 201, 214, 0.20);
@@ -520,7 +543,7 @@
 
 /* Dark floating composer with a restrained glass edge. */
 #composer-backing {
-  background: rgba(10, 12, 17, 0.58);
+  background: rgba(8, 11, 16, 0.42);
   border: 1px solid rgba(190, 201, 214, 0.20);
   border-radius: 14px;
 }
