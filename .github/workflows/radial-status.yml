@@ -39,6 +39,8 @@ jobs:
           cargo +nightly-2026-11-20 clippy --all-targets --target x86_64-unknown-linux-gnu -- -D warnings
           cargo +nightly-2026-11-20 test --target x86_64-unknown-linux-gnu
           cargo +nightly-2026-11-20 build --release --target x86_64-unknown-linux-gnu
+          # Restore the WASM-only config so the later git publish step has a clean tree.
+          mv "$RUNNER_TEMP/radial-status-wasm-cargo-config.toml" ../.cargo/config.toml
           mkdir -p "$RUNNER_TEMP/radial-status"
           cp target/x86_64-unknown-linux-gnu/release/libsilverglass_radial_status_native.so \
             "$RUNNER_TEMP/radial-status/radial-status-linux-x86_64.so"
