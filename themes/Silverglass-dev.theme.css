@@ -370,13 +370,6 @@
 
 
 /* The element rules. */
-/* One file per weight: a variable font is drawn at its default weight alone, which is 300 for Figtree. */
-@font-face { font-family: "Figtree"; src: url("fonts/Figtree-Regular.ttf"); }
-@font-face { font-family: "Figtree"; src: url("fonts/Figtree-Medium.ttf"); }
-@font-face { font-family: "Figtree"; src: url("fonts/Figtree-SemiBold.ttf"); }
-@font-face { font-family: "Figtree"; src: url("fonts/Figtree-Bold.ttf"); }
-@font-face { font-family: "Figtree"; src: url("fonts/Figtree-ExtraBold.ttf"); }
-@font-face { font-family: "gg sans"; src: local("Figtree"); }
 
 /* Window backdrop. Midnight's backdrop (bg-3) is lighter than its panels (bg-4). */
 #workspace { background: rgba(0, 0, 0, var(--param-dim)); }
@@ -507,8 +500,7 @@
 }
 
 /* Subtle silver surface feedback; no bright white hover slabs. */
-#chat-item > #msg { background-tint: #c5d0dc0b; }
-#chat-item:hover > #msg { background-tint: #c5d0dc12; }
+#chat-item > #msg { margin-left: 4px; border-radius: 11px; }
 
 @shader background {
 fn silverglass_noise(p: vec2f) -> f32 {
