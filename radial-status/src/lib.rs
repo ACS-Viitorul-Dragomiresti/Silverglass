@@ -1,7 +1,6 @@
 //! Silverglass Radial Status: loads the native Phoenix avatar-render hook.
 
 use sunbird::plugin::{native, ui};
-use sunbird_sdk::Event;
 
 #[derive(Clone, Copy, sunbird_sdk::Tag)]
 enum Hook {}
