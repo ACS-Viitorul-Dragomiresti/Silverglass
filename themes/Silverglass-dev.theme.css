@@ -31,6 +31,7 @@
  * @param accent_4 color #72818f accent: buttons, hovered
  */
 
+/* Sunbird's shader parameter uniform is capped at 16 entries. Keep blur and grain first: the WGSL background shader requires both. */
 /* Midnight's Phoenix semantic token map, with Silverglass neutral accents. */
 :root {
   --activity-timebar-progress-background: var(--param-accent_2);
