@@ -56,10 +56,11 @@ The theme includes a GPL-3.0-or-later shader adaptation and preserves Midnight's
 
 ## Compatibility notes
 
-Radial avatar status rings are being investigated as a separate native Sunbird plugin; CSS-only RadialStatus selectors from BetterDiscord are not compatible.
+Radial avatar status rings require a native Sunbird plugin. See docs/radial-status-native.md for the implementation and compatibility requirements.
 
 
 ## Current limitations
 
-- Avatar radial-status rings require a native plugin hook around Phoenix's Avatar render component; CSS cannot inspect status-specific SVG attributes in Sunbird.
+- RadialStatus is not implemented yet; it requires a version-checked native Avatar render hook.
+- Apple Color Emoji cannot be redistributed. See docs/emoji-font-options.md for the open Fluent Emoji alternative and its system-font trade-offs.
 - Sunbird's element-rule CSS cannot resize Discord's native text by applying font-size to its containers. Figtree is a compact alternative to Inter. Sunbird does not expose a supported way to scale Discord's native text size through theme CSS.
