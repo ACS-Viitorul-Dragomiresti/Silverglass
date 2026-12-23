@@ -29,7 +29,6 @@ Any reused code must comply with its original project's license and attribution 
 themes/       Sunbird-importable theme files and bundled Figtree fonts
 assets/       Wallpaper and other original visual assets
 docs/         Development notes, compatibility and design decisions
-tools/        KDE one-click updater and installer
 ```
 
 ## Compatibility
@@ -50,12 +49,6 @@ Sunbird's theme parser and supported element rules differ from browser-based Dis
 
 The current experimental build is themes/Silverglass-dev.theme.css. Copy that file and the contents of themes/fonts/ into Sunbird's themes resource directory so the fonts/ folder sits beside the theme CSS. Keep Silverglass-wallpaper.jpg in the same directory. Then import Silverglass-dev.theme.css through Sunbird's Themes interface and enable Silverglass Dev. This is a development build, not a release.
 
-### One-click updates
-
-After downloading the repository ZIP, run `bash tools/install-updater.sh`. It installs a KDE application-menu entry named **Silverglass Updater**. The updater checks GitHub for the theme CSS, Figtree fonts and its own script. It prefers `/usr/share/discord-phoenix/sunbird/themes` when present, otherwise the user-local Sunbird themes folder; it uses a Polkit prompt when the system folder needs administrator permission. It checks that Silverglass-wallpaper.jpg sits beside the theme CSS and asks you to select your existing JPEG or PNG only if it is missing.\n\nAfter an updater change that fixes its install path, re-run `bash tools/install-updater.sh` once from a fresh repository ZIP. Later updates use the menu entry.
-
-The updater also checks for the system emoji font. On CachyOS, Noto Color Emoji is available as the official `noto-fonts-emoji` package; it is installed separately because emoji rendering uses the system font fallback rather than a theme-local font face.
-
 ## License
 
 The theme includes a GPL-3.0-or-later shader adaptation and preserves Midnight's MIT notice in licenses/Midnight-MIT.txt. Bundled Figtree font files are separately licensed under SIL OFL 1.1 in themes/fonts/OFL-Figtree.txt.
@@ -63,10 +56,10 @@ The theme includes a GPL-3.0-or-later shader adaptation and preserves Midnight's
 
 ## Compatibility notes
 
-Radial avatar status rings are not implemented yet. See docs/radial-status-compatibility.md before attempting to reuse BetterDiscord CSS.
+Radial avatar status rings are being investigated as a separate native Sunbird plugin; CSS-only RadialStatus selectors from BetterDiscord are not compatible.
 
 
 ## Current limitations
 
-- Avatar radial-status rings are not implemented yet; they need the live Phoenix avatar/status element path. See docs/radial-status-compatibility.md.
+- Avatar radial-status rings require a native plugin hook around Phoenix's Avatar render component; CSS cannot inspect status-specific SVG attributes in Sunbird.
 - Sunbird's element-rule CSS cannot resize Discord's native text by applying font-size to its containers. Figtree is a compact alternative to Inter. Sunbird does not expose a supported way to scale Discord's native text size through theme CSS.
