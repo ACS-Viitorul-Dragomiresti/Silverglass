@@ -24,6 +24,18 @@ if [ ! -d "$THEME_DIR" ]; then
   kdialog --title "$TITLE" --error "That themes folder does not exist."
   exit 1
 fi
+
+# Sunbird resolves @image files relative to its themes directory. When the
+# wallpaper is absent it silently supplies a black 1x1 picture to the shader.
+WALLPAPER="$THEME_DIR/Silverglass-wallpaper.jpg"
+if [ ! -f "$WALLPAPER" ]; then
+  SOURCE_WALLPAPER="$(kdialog --title "$TITLE" --getopenfilename "$HOME" "Images (*.jpg *.jpeg *.png *.webp)")" || exit 1
+  if [ -z "$SOURCE_WALLPAPER" ] || [ ! -f "$SOURCE_WALLPAPER" ]; then
+    kdialog --title "$TITLE" --error "Silverglass wallpaper was not selected. The background shader would only show black without it."
+    exit 1
+  fi
+  install -Dm644 "$SOURCE_WALLPAPER" "$WALLPAPER"
+fi
 if [ ! -f "$THEME_DIR/$THEME_FILE" ]; then
   if ! kdialog --title "$TITLE" --yesno "I couldn't find $THEME_FILE in:\n$THEME_DIR\n\nInstall Silverglass Dev into this folder anyway?"; then
     exit 0
