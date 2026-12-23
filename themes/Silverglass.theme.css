@@ -7,9 +7,9 @@
  * Silverglass-specific styling and color choices are original.
  *
  * @name Silverglass
- * @description Smoky silver Liquid Glass foundation for Discord Phoenix.
+ * @description Neutral smoky-silver Liquid Glass foundation for Discord Phoenix.
  * @author ACS-Viitorul-Dragomiresti
- * @version 0.1.0
+ * @version 0.2.0
  * @source https://github.com/ACS-Viitorul-Dragomiresti/Silverglass
  * @mode light
  * @image Silverglass-wallpaper.jpg
@@ -21,7 +21,7 @@
  */
 
 /*
- * Stage 1: verify Sunbird's wallpaper pipeline and establish a calm silver palette.
+ * Stage 2: neutralize the wallpaper tint and establish a smoky silver tonal range.
  * This intentionally avoids layout overrides until the shader is confirmed working.
  */
 
@@ -110,8 +110,14 @@ fn main(@builtin(position) pos: vec4f) -> @location(0) vec4f {
    let p = pos.xy / sunbird.resolution;
    var color = silverglass_picture(pos.xy);
 
-   /* Soft, even veil: preserve the wallpaper's cool silver-blue character. */
-   color = color * 0.88 + vec3f(0.055, 0.065, 0.075);
+   /* Desaturate the blue wallpaper into a cool, smoky silver.
+    * Keep a small amount of its original blue so the glass does not feel flat. */
+   let luminance = dot(color, vec3f(0.2126, 0.7152, 0.0722));
+   color = mix(vec3f(luminance), color, 0.22);
+
+   /* Bring the overall image down from icy white to soft graphite-silver. */
+   let exposure = 0.78 - sunbird.param.dim * 0.18;
+   color = color * exposure + vec3f(0.075, 0.082, 0.090);
 
    let grain = (silverglass_noise(floor(pos.xy / sunbird.scale)) - 0.5) * 0.018 * sunbird.param.grain;
    return vec4f(clamp(color + grain, vec3f(0.0), vec3f(1.0)), 1.0);
