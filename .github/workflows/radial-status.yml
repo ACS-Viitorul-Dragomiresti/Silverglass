@@ -92,7 +92,7 @@ jobs:
           echo "$RUNNER_TEMP/binaryen-$BINARYEN/bin" >> "$GITHUB_PATH"
       - name: Install plugin-pack
         run: |
-          rev=$(grep -oP 'sunbird-sdk = .*rev = "\K[a-f0-9]+' radial-status/Cargo.toml)
+          rev=$(grep -oP 'sunbird-sdk = .*rev = "\K[a-f0-9]+' radial-status/radial-status/Cargo.toml)
           cd "$RUNNER_TEMP"
           cargo +nightly-2026-11-20 install --locked --git https://github.com/sunbird-tools/sunbird --rev "$rev" plugin-pack
       - name: Package native-backed plugin
@@ -101,7 +101,7 @@ jobs:
           RADIAL_STATUS_NATIVE_LINUX_X86_64_SHA256: ${{ needs.native.outputs.sha256 }}
         run: |
           set -euo pipefail
-          plugin-pack radial-status --out radial-status/dist
+          plugin-pack radial-status/radial-status --out radial-status/dist
           test -s radial-status/dist/radial-status.wasm
       - uses: actions/upload-artifact@v4
         with:
