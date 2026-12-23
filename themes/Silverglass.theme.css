@@ -1,0 +1,119 @@
+/**
+ * Silverglass — Discord Phoenix / Sunbird
+ * Copyright (C) 2026 ACS-Viitorul-Dragomiresti
+ *
+ * Wallpaper shader adapted from discord-rice by Plyxen.
+ * The shader portion is distributed under GPL-3.0-or-later; see LICENSE.
+ * Silverglass-specific styling and color choices are original.
+ *
+ * @name Silverglass
+ * @description Smoky silver Liquid Glass foundation for Discord Phoenix.
+ * @author ACS-Viitorul-Dragomiresti
+ * @version 0.1.0
+ * @source https://github.com/ACS-Viitorul-Dragomiresti/Silverglass
+ * @mode light
+ * @image Silverglass-wallpaper.jpg
+ * @param accent color #718394 Accent
+ * @param corners number 1 0.5..1.5 Corner scale
+ * @param dim number 0.18 0..1 Wallpaper dim
+ * @param blur number 10 0..24 Wallpaper blur
+ * @param grain switch off Film grain
+ */
+
+/*
+ * Stage 1: verify Sunbird's wallpaper pipeline and establish a calm silver palette.
+ * This intentionally avoids layout overrides until the shader is confirmed working.
+ */
+
+:root {
+    color-scheme: light;
+
+    /* translucent smoky glass surfaces */
+    --bg-primary: #87919a38;
+    --bg-secondary: #737e894d;
+    --bg-tertiary: #5f6b765c;
+    --bg-elevated: #e0e5e9f2;
+    --channeltextarea-background: #d6dde366;
+
+    /* slate text with enough contrast over the pale wallpaper */
+    --text-normal: #252d35;
+    --text-default: #252d35;
+    --text-strong: #171e25;
+    --text-muted: #59636d;
+    --text-subtle: #68737e;
+    --channels-default: #46515c;
+    --header-secondary: #46515c;
+    --channel-icon: #59636d;
+
+    /* restrained silver accent and glass edges */
+    --accent-color: var(--param-accent);
+    --ui-border-color: #ffffff75;
+    --background-modifier-hover: #ffffff45;
+    --background-modifier-active: #ffffff66;
+    --background-modifier-selected: #ffffff80;
+    --radius-scale: var(--param-corners);
+
+    /* common semantic aliases used by Phoenix */
+    --interactive-text-default: #394550;
+    --interactive-text-hover: #1d2730;
+    --interactive-text-active: #17212a;
+    --interactive-icon-default: #53606c;
+    --interactive-icon-hover: #27333e;
+    --interactive-icon-active: #1d2933;
+    --background-mod-subtle: #ffffff38;
+    --background-mod-normal: #ffffff50;
+    --background-mod-strong: #ffffff70;
+    --background-modifier-accent: #64717d24;
+    --scrollbar-auto-thumb: #59677566;
+    --scrollbar-thin-thumb: #59677566;
+    --scrollbar-auto-track: #00000000;
+    --scrollbar-thin-track: #00000000;
+}
+
+/* Subtle global shading keeps the bright wallpaper from washing out the interface. */
+#workspace {
+    background: rgba(48, 58, 68, var(--param-dim));
+}
+
+/*
+ * Wallpaper shader.
+ * The sampling/blur implementation follows discord-rice by Plyxen
+ * (GPL-3.0-or-later), with Silverglass naming and a softer tonal treatment.
+ */
+@shader background {
+fn silverglass_noise(p: vec2f) -> f32 {
+   var q = fract(vec3f(p.x, p.y, p.x) * 0.1031);
+   q = q + dot(q, vec3f(q.y, q.z, q.x) + 33.33);
+   return fract((q.x + q.y) * q.z);
+}
+
+fn silverglass_picture(pos: vec2f) -> vec3f {
+   let uv = sunbird_cover(pos);
+   let radius = sunbird.param.blur * sunbird.scale;
+   if (radius < 0.5) {
+      return sunbird_image(uv).rgb;
+   }
+   let size = sunbird_image_size();
+   let step = 1.0 / (size * max(sunbird.resolution.x / size.x, sunbird.resolution.y / size.y));
+   var sum = sunbird_image(uv).rgb;
+   for (var i = 0; i < 6; i++) {
+      let a = f32(i) * 1.0471976;
+      let near = vec2f(cos(a), sin(a)) * radius * 0.5;
+      let far = vec2f(cos(a + 0.5235988), sin(a + 0.5235988)) * radius;
+      sum = sum + sunbird_image(uv + near * step).rgb + sunbird_image(uv + far * step).rgb;
+   }
+   return sum / 13.0;
+}
+
+@fragment
+fn main(@builtin(position) pos: vec4f) -> @location(0) vec4f {
+   let p = pos.xy / sunbird.resolution;
+   var color = silverglass_picture(pos.xy);
+
+   /* Soft, even veil: preserve the wallpaper's cool silver-blue character. */
+   color = color * 0.88 + vec3f(0.055, 0.065, 0.075);
+
+   let grain = (silverglass_noise(floor(pos.xy / sunbird.scale)) - 0.5) * 0.018 * sunbird.param.grain;
+   return vec4f(clamp(color + grain, vec3f(0.0), vec3f(1.0)), 1.0);
+}
+}
