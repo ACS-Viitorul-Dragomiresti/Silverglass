@@ -2,84 +2,128 @@
  * Silverglass — Discord Phoenix / Sunbird
  * Copyright (C) 2026 ACS-Viitorul-Dragomiresti
  *
- * Wallpaper shader adapted from discord-rice by Plyxen.
- * The shader portion is distributed under GPL-3.0-or-later; see LICENSE.
- * Silverglass-specific styling and color choices are original.
+ * Wallpaper shader adapted from discord-rice by Plyxen (GPL-3.0-or-later).
+ * See LICENSE for the applicable terms.
  *
  * @name Silverglass
- * @description Neutral smoky-silver Liquid Glass foundation for Discord Phoenix.
+ * @description Dark graphite Liquid Glass for Discord Phoenix.
  * @author ACS-Viitorul-Dragomiresti
- * @version 0.2.0
+ * @version 0.3.1
  * @source https://github.com/ACS-Viitorul-Dragomiresti/Silverglass
- * @mode light
+ * @mode dark
  * @image Silverglass-wallpaper.jpg
- * @param accent color #718394 Accent
- * @param corners number 1 0.5..1.5 Corner scale
- * @param dim number 0.18 0..1 Wallpaper dim
- * @param blur number 10 0..24 Wallpaper blur
- * @param grain switch off Film grain
+ * @param bg_4 color #171a1f background: deepest panels
+ * @param bg_3 color #20252c background: panels
+ * @param bg_2 color #2a3039 background: controls
+ * @param bg_1 color #343c47 background: hover and pressed
+ * @param text_1 color #f1f3f5 text: brightest
+ * @param text_2 color #d6dce2 text: headings
+ * @param text_3 color #b4bdc7 text: normal
+ * @param text_4 color #8995a1 text: icons and channels
+ * @param text_5 color #697582 text: muted
+ * @param border color #aab7c4 borders and highlights
+ * @param accent_1 color #b9c8d6 accent: links and text
+ * @param accent_2 color #9aabba accent: small elements
+ * @param accent_3 color #7e91a3 accent: buttons
+ * @param accent_4 color #6c8093 accent: hover
+ * @param accent_5 color #586d80 accent: pressed
+ * @param roundness number 1 0..2 corner roundness
+ * @param dim number 0.58 0..1 wallpaper dim
+ * @param blur number 10 0..24 wallpaper blur
+ * @param grain switch off film grain
  */
 
-/*
- * Stage 2: neutralize the wallpaper tint and establish a smoky silver tonal range.
- * This intentionally avoids layout overrides until the shader is confirmed working.
- */
-
+/* Silverglass dark palette uses the same semantic token names as Phoenix themes. */
 :root {
-    color-scheme: light;
+  color-scheme: dark;
+  --activity-timebar-progress-background: var(--param-accent_2);
+  --app-frame-background: var(--param-bg_3);
+  --app-frame-border: var(--param-border)33;
+  --background-accent: var(--param-bg_2);
+  --background-base-low: var(--param-bg_4);
+  --background-base-lower: var(--param-bg_4);
+  --background-base-lowest: var(--param-bg_4);
+  --background-brand: var(--param-accent_2);
+  --background-code: var(--param-bg_3);
+  --background-mod-muted: var(--param-border)1a;
+  --background-mod-normal: var(--param-bg_2);
+  --background-mod-strong: var(--param-bg_1);
+  --background-mod-subtle: var(--param-border)1a;
+  --background-scrim: #000000b8;
+  --background-secondary-alt: var(--param-bg_3);
+  --background-surface-high: var(--param-bg_3);
+  --background-surface-higher: var(--param-bg_3);
+  --background-surface-highest: var(--param-bg_3);
+  --bg-surface-raised: var(--param-bg_3);
+  --border-focus: var(--param-border)55;
+  --border-muted: var(--param-border)1a;
+  --border-normal: var(--param-border)33;
+  --border-strong: var(--param-border)55;
+  --border-subtle: var(--param-border)26;
+  --card-background-default: var(--param-bg_3);
+  --card-secondary-bg: var(--param-bg_2);
+  --channel-icon: var(--param-text_4);
+  --channels-default: var(--param-text_4);
+  --channeltextarea-background: var(--param-bg_4)cc;
+  --chat-background-default: transparent;
+  --home-background: var(--param-bg_4);
+  --icon-default: var(--param-text_4);
+  --icon-muted: var(--param-text_4);
+  --interactive-background-active: var(--param-border)33;
+  --interactive-background-hover: var(--param-border)1a;
+  --interactive-background-selected: var(--param-border)33;
+  --interactive-icon-active: var(--param-text_3);
+  --interactive-icon-default: var(--param-text_4);
+  --interactive-icon-hover: var(--param-text_3);
+  --interactive-muted: var(--param-text_5);
+  --interactive-text-active: var(--param-text_3);
+  --interactive-text-default: var(--param-text_4);
+  --interactive-text-hover: var(--param-text_3);
+  --input-background-default: var(--param-bg_3);
+  --modal-background: var(--param-bg_4);
+  --modal-footer-background: var(--param-bg_4);
+  --scrollbar-auto-thumb: var(--param-bg_1);
+  --scrollbar-auto-track: #00000000;
+  --scrollbar-thin-thumb: var(--param-bg_1);
+  --scrollbar-thin-track: #00000000;
+  --status-online: #45b58b;
+  --status-positive: #45b58b;
+  --status-danger: #e0788c;
+  --status-warning: #d7b76b;
+  --text-brand: var(--param-accent_1);
+  --text-default: var(--param-text_3);
+  --text-link: var(--param-accent_1);
+  --text-muted: var(--param-text_4);
+  --text-strong: var(--param-text_2);
+  --text-subtle: var(--param-text_4);
+  --white: var(--param-text_1);
 
-    /* translucent smoky glass surfaces */
-    --bg-primary: #87919a38;
-    --bg-secondary: #737e894d;
-    --bg-tertiary: #5f6b765c;
-    --bg-elevated: #e0e5e9f2;
-    --channeltextarea-background: #d6dde366;
-
-    /* slate text with enough contrast over the pale wallpaper */
-    --text-normal: #252d35;
-    --text-default: #252d35;
-    --text-strong: #171e25;
-    --text-muted: #59636d;
-    --text-subtle: #68737e;
-    --channels-default: #46515c;
-    --header-secondary: #46515c;
-    --channel-icon: #59636d;
-
-    /* restrained silver accent and glass edges */
-    --accent-color: var(--param-accent);
-    --ui-border-color: #ffffff75;
-    --background-modifier-hover: #ffffff45;
-    --background-modifier-active: #ffffff66;
-    --background-modifier-selected: #ffffff80;
-    --radius-scale: var(--param-corners);
-
-    /* common semantic aliases used by Phoenix */
-    --interactive-text-default: #394550;
-    --interactive-text-hover: #1d2730;
-    --interactive-text-active: #17212a;
-    --interactive-icon-default: #53606c;
-    --interactive-icon-hover: #27333e;
-    --interactive-icon-active: #1d2933;
-    --background-mod-subtle: #ffffff38;
-    --background-mod-normal: #ffffff50;
-    --background-mod-strong: #ffffff70;
-    --background-modifier-accent: #64717d24;
-    --scrollbar-auto-thumb: #59677566;
-    --scrollbar-thin-thumb: #59677566;
-    --scrollbar-auto-track: #00000000;
-    --scrollbar-thin-track: #00000000;
+  /* Inter will be bundled in the repository's fonts/ directory. */
+  --font-primary: "Inter", "Helvetica Neue", sans-serif;
+  --font-display: "Inter", "Helvetica Neue", sans-serif;
+  --font-code: "SF Mono", "JetBrains Mono", monospace;
+  --radius-scale: var(--param-roundness);
 }
 
-/* Subtle global shading keeps the bright wallpaper from washing out the interface. */
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/Inter-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Darken and desaturate the wallpaper itself, not just the UI surfaces. */
 #workspace {
-    background: rgba(48, 58, 68, var(--param-dim));
+  background: rgba(5, 7, 10, var(--param-dim));
 }
 
-/*
- * Wallpaper shader.
- * The sampling/blur implementation follows discord-rice by Plyxen
- * (GPL-3.0-or-later), with Silverglass naming and a softer tonal treatment.
- */
+#app-body {
+  font-family: "Inter", "Helvetica Neue", sans-serif;
+  --font-emoji: "Noto Color Emoji", "Twemoji Mozilla", sans-serif;
+}
+
+/* Shader follows below, preserving the already-tested Sunbird sampling path. */
 @shader background {
 fn silverglass_noise(p: vec2f) -> f32 {
    var q = fract(vec3f(p.x, p.y, p.x) * 0.1031);
