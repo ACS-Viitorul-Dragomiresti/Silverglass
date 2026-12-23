@@ -26,9 +26,10 @@ Any reused code must comply with its original project's license and attribution 
 ## Repository layout
 
 ```text
-themes/       Sunbird-importable theme files, plus the install-ready fonts/ folder
+themes/       Sunbird-importable theme files and bundled Figtree fonts
 assets/       Wallpaper and other original visual assets
 docs/         Development notes, compatibility and design decisions
+tools/        KDE one-click updater and installer
 ```
 
 ## Compatibility
@@ -68,4 +69,4 @@ Radial avatar status rings are not implemented yet. See docs/radial-status-compa
 ## Current limitations
 
 - Avatar radial-status rings are not implemented yet; they need the live Phoenix avatar/status element path. See docs/radial-status-compatibility.md.
-- Sunbird's element-rule CSS cannot resize Discord's native text by applying font-size to its containers. Figtree is used for a more compact visual scale instead.
+- Sunbird's element-rule CSS cannot resize Discord's native text by applying font-size to its containers. Figtree is a compact alternative to Inter. Sunbird does not expose a supported way to scale Discord's native text size through theme CSS.
