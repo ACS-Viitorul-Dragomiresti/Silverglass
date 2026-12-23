@@ -56,6 +56,7 @@ type IndexFn = unsafe extern "C" fn(context: usize) -> *const c_void;
 
 #[repr(C)]
 #[derive(Clone, Copy)]
+#[allow(dead_code)]
 struct Api {
     version: u32,
     context: usize,
@@ -518,7 +519,7 @@ fn unhook_all() {
     ORIGINAL_DOT.store(ptr::null_mut(), Ordering::Release);
 }
 
-fn convert_image(source: &PhoenixImage<'static>) -> PhoeCordImage<'_> {
+fn convert_image<'a>(source: &'a PhoenixImage<'static>) -> PhoeCordImage<'a> {
     let build_id = source
         .build_id
         .as_ref()
@@ -570,13 +571,13 @@ fn locate_and_hook(api: Api) -> Result<(), String> {
     // structural locator crate's Parts v1 layout matches the host and checks its version.
     let index = unsafe { Index::from_parts(&image, Isa::HOST, parts) }?;
 
-    let avatar = avatar_layout(&index)?.target;
+    let avatar = avatar_layout(&index)?;
     if avatar.at != 8 || avatar.status_at.is_none() || avatar.size_at >= avatar.len {
         return Err(format!("avatar status layout is incomplete for this Discord build: {avatar:?}"));
     }
 
-    let gpui = gpui(&index)?.target;
-    let layout = gpui_layouts(&index, &gpui)?.target;
+    let gpui = gpui(&index)?;
+    let layout = gpui_layouts(&index, &gpui)?;
     if let Some(reason) = style::moved(&layout.style) {
         return Err(format!("GPUI StyleRefinement layout is not supported: {reason}"));
     }
