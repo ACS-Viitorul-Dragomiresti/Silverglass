@@ -62,5 +62,5 @@ Radial avatar status rings require a native Sunbird plugin. See docs/radial-stat
 ## Current limitations
 
 - RadialStatus is not implemented yet; it requires a version-checked native Avatar render hook.
-- Apple Color Emoji cannot be redistributed. See docs/emoji-font-options.md for the open Fluent Emoji alternative and its system-font trade-offs.
+- Apple Color Emoji cannot be redistributed. An optional Fluent Color Emoji system fallback can be installed with `bash fonts/install-fluent-emoji.sh` and removed with `bash fonts/uninstall-fluent-emoji.sh`; see docs/emoji-font-options.md.
 - Sunbird's element-rule CSS cannot resize Discord's native text by applying font-size to its containers. Figtree is a compact alternative to Inter. Sunbird does not expose a supported way to scale Discord's native text size through theme CSS.
