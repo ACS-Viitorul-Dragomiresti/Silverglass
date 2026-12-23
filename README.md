@@ -18,7 +18,7 @@ A custom light, Liquid Glass-inspired theme for Discord Phoenix, powered by Sunb
 Silverglass is an original theme. The following projects are used as technical references:
 
 - [Discord Rice](https://github.com/Plyxen/discord-rice) — Sunbird wallpaper shader and transparency implementation.
-- [Midnight for Discord Phoenix](https://github.com/refact0r/midnight-discord) — Phoenix component layout, panel geometry, and spacing.
+- [Midnight for Discord Phoenix](https://github.com/refact0r/midnight-discord) — adapted Phoenix component layout, panel geometry, spacing, and semantic tokens (MIT notice in licenses/).
 - [CreArts](https://github.com/Fractyre/CreArts-Discord) — visual inspiration for rounded geometry only.
 
 Any reused code must comply with its original project's license and attribution requirements. Silverglass will not bundle upstream theme files wholesale.
@@ -47,8 +47,13 @@ Sunbird's theme parser and supported element rules differ from browser-based Dis
 
 ## Installation
 
-Installation instructions will be added once the first tested release is available. During development, import the theme CSS through Sunbird's Themes interface and keep required image assets in Sunbird's themes resource directory, using the exact filename declared by the theme.
+The current experimental build is themes/Silverglass-dev.theme.css. It uses bundled Inter fonts from fonts/ (SIL OFL 1.1). Keep Silverglass-wallpaper.jpg in Sunbird's themes resource directory. Import the development theme separately from the stable theme while testing. During development, import the theme CSS through Sunbird's Themes interface and keep required image assets in Sunbird's themes resource directory, using the exact filename declared by the theme.
 
 ## License
 
 License to be selected before public distribution. See upstream licenses before reusing any code.
+
+
+## Compatibility notes
+
+Radial avatar status rings are not implemented yet. See docs/radial-status-compatibility.md before attempting to reuse BetterDiscord CSS.
