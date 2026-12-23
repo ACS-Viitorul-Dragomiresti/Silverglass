@@ -57,7 +57,7 @@ type IndexFn = unsafe extern "C" fn(context: usize) -> *const c_void;
 #[repr(C)]
 #[derive(Clone, Copy)]
 #[allow(dead_code)]
-struct Api {
+pub struct Api {
     version: u32,
     context: usize,
     log: LogFn,
@@ -394,11 +394,11 @@ fn render_common(
     if !write_byte(status_at, NO_STATUS) {
         return unsafe { original(out, state, window, cx) };
     }
-    if let Some(index) = inset_index {
-        if !write_byte(size_at, index) {
-            let _ = write_byte(status_at, avatar.status);
-            return unsafe { original(out, state, window, cx) };
-        }
+    if let Some(index) = inset_index
+        && !write_byte(size_at, index)
+    {
+        let _ = write_byte(status_at, avatar.status);
+        return unsafe { original(out, state, window, cx) };
     }
 
     // SAFETY: the target has the renderer's four-argument ABI; only its own avatar cell is
