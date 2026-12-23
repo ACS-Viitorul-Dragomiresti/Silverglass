@@ -49,11 +49,23 @@ Sunbird's theme parser and supported element rules differ from browser-based Dis
 
 The current experimental build is themes/Silverglass-dev.theme.css. Copy that file and the contents of themes/fonts/ into Sunbird's themes resource directory so the fonts/ folder sits beside the theme CSS. Keep Silverglass-wallpaper.jpg in the same directory. Then import Silverglass-dev.theme.css through Sunbird's Themes interface and enable Silverglass Dev. This is a development build, not a release.
 
+### One-click updates
+
+After downloading the repository ZIP once, run `bash tools/install-updater.sh`. It installs a KDE application-menu entry named **Silverglass Updater**. Open it whenever you want to check GitHub for updated theme CSS and fonts. It updates the theme files in Sunbird's themes directory; then switch away from Silverglass and back, or reload Sunbird.
+
+The updater also checks for the system emoji font. On CachyOS, Noto Color Emoji is available as the official `noto-fonts-emoji` package; it is installed separately because emoji rendering uses the system font fallback rather than a theme-local font face.
+
 ## License
 
-The theme includes a GPL-3.0-or-later shader adaptation and preserves Midnight's MIT notice in licenses/Midnight-MIT.txt. Bundled Inter font files are separately licensed under SIL OFL 1.1 in themes/fonts/OFL.txt.
+The theme includes a GPL-3.0-or-later shader adaptation and preserves Midnight's MIT notice in licenses/Midnight-MIT.txt. Bundled Figtree font files are separately licensed under SIL OFL 1.1 in themes/fonts/OFL-Figtree.txt.
 
 
 ## Compatibility notes
 
 Radial avatar status rings are not implemented yet. See docs/radial-status-compatibility.md before attempting to reuse BetterDiscord CSS.
+
+
+## Current limitations
+
+- Avatar radial-status rings are not implemented yet; they need the live Phoenix avatar/status element path. See docs/radial-status-compatibility.md.
+- Sunbird's element-rule CSS cannot resize Discord's native text by applying font-size to its containers. Figtree is used for a more compact visual scale instead.
