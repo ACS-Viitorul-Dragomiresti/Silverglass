@@ -5,6 +5,9 @@
 //! managed hook lifecycle, and per-build code index. It does not install a
 //! second loader or LD_PRELOAD shim.
 
+#![allow(clippy::missing_safety_doc)]
+
+#[allow(dead_code)]
 mod style;
 
 use std::{
@@ -669,4 +672,40 @@ pub unsafe extern "C" fn sunbird_native_init(api: *const Api) -> i32 {
 #[unsafe(no_mangle)]
 pub extern "C" fn sunbird_native_unload() {
     unhook_all();
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn status_bytes_map_to_the_expected_ring_colours() {
+        assert_eq!(Tone::from_status(0).map(Tone::rgb), Some(0x23a55a));
+        assert_eq!(Tone::from_status(1).map(Tone::rgb), Some(0xf0b232));
+        assert_eq!(Tone::from_status(2).map(Tone::rgb), Some(0xf23f43));
+        assert_eq!(Tone::from_status(3).map(Tone::rgb), Some(0x80848e));
+        assert_eq!(Tone::from_status(4).map(Tone::rgb), Some(0x593695));
+        assert_eq!(Tone::from_status(0xff), None);
+        assert_eq!(Tone::from_status(5), None);
+    }
+
+    #[test]
+    fn ring_insets_preserve_the_original_avatar_footprint() {
+        assert_eq!(inset_size(40).map(|i| SIDES[usize::from(i)]), Some(32));
+        assert_eq!(inset_padding(40, inset_size(40)), 4.0);
+        assert_eq!(inset_size(72).map(|i| SIDES[usize::from(i)]), Some(60));
+        assert_eq!(inset_padding(72, inset_size(72)), 6.0);
+        assert_eq!(inset_size(16), None);
+        assert_eq!(inset_size(96), None);
+        assert_eq!(inset_size(120), None);
+        assert_eq!(inset_size(152), None);
+    }
+
+    #[test]
+    fn small_and_large_avatars_use_the_reference_ring_widths() {
+        assert_eq!(ring_width(24), 1.5);
+        assert_eq!(ring_width(40), 2.0);
+        assert_eq!(ring_gap(72), 2.0);
+        assert_eq!(ring_gap(80), 3.0);
+    }
 }
