@@ -12,6 +12,24 @@ A community webfont build provides `FluentEmojiColor.ttf`, but the complete font
 
 The workable route is therefore a user-installed system font and a Fontconfig emoji fallback preference. That changes emoji fallback for other desktop applications too, not just Discord. It must be treated as an optional system-wide change, not as part of the theme CSS.
 
+## Install the optional Fluent Color Emoji fallback
+
+From the repository root on CachyOS, run:
+
+```fish
+bash fonts/install-fluent-emoji.sh
+```
+
+The script asks before downloading the font, verifies that Fontconfig recognizes it as **Fluent Emoji Color**, installs it under `~/.local/share/fonts`, creates a user-level emoji alias, and refreshes the font cache. Restart Discord Phoenix to test the fallback.
+
+To undo the change:
+
+```fish
+bash fonts/uninstall-fluent-emoji.sh
+```
+
+This changes the generic emoji fallback for other desktop applications too. It does not replace Discord's custom server emojis, stickers, or emoji images embedded in messages.
+
 ## Current behaviour
 
 Silverglass keeps Figtree as Discord's main UI font. Emoji remain on the operating system's configured colour-emoji fallback until an optional system font is chosen and tested on the user's CachyOS installation.
