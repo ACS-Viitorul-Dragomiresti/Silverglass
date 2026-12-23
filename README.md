@@ -29,6 +29,7 @@ Any reused code must comply with its original project's license and attribution 
 themes/       Sunbird-importable theme files and bundled Figtree fonts
 assets/       Wallpaper and other original visual assets
 docs/         Development notes, compatibility and design decisions
+radial-status/ Native Sunbird plugin and Linux build sources
 ```
 
 ## Compatibility
@@ -44,6 +45,7 @@ Sunbird's theme parser and supported element rules differ from browser-based Dis
 3. Adapt Midnight's floating-panel layout to Silverglass's palette.
 4. Refine translucency, highlights, corner geometry, and spacing.
 5. Test across chat, DMs, settings, popouts, and different window sizes.
+6. Validate the experimental RadialStatus native plugin on the supported Linux build.
 
 ## Installation
 
@@ -54,13 +56,17 @@ The current experimental build is themes/Silverglass-dev.theme.css. Copy that fi
 The theme includes a GPL-3.0-or-later shader adaptation and preserves Midnight's MIT notice in licenses/Midnight-MIT.txt. Bundled Figtree font files are separately licensed under SIL OFL 1.1 in themes/fonts/OFL-Figtree.txt.
 
 
-## Compatibility notes
+## RadialStatus plugin
 
-Radial avatar status rings require a native Sunbird plugin. See docs/radial-status-native.md for the implementation and compatibility requirements.
+An experimental Linux x86-64 Sunbird plugin is now built and packaged in GitHub Actions. Its native library passed Clippy and 15 unit tests, and the Sunbird WASM wrapper passed `plugin-pack`. It has **not yet been runtime-tested in the user's Discord client**.
+
+Download `radial-status.wasm` from the latest successful [Radial Status workflow run](https://github.com/ACS-Viitorul-Dragomiresti/Silverglass/actions/workflows/radial-status.yml). In Discord, open **Settings → Sunbird → Install plugin → From file**, select the WASM file, then enable **Radial Status**. The plugin loads a native library inside Discord and requires the native-code permission warning to be accepted. If the running Discord build doesn't match the structural locators, the plugin should refuse to hook and log the reason.
+
+See [docs/radial-status-native.md](docs/radial-status-native.md) for implementation details and licensing.
 
 
 ## Current limitations
 
-- RadialStatus is not implemented yet; it requires a version-checked native Avatar render hook.
+- RadialStatus is experimental and needs runtime testing on real Phoenix avatars; the native hook must match the running build.
 - Apple Color Emoji cannot be redistributed. An optional Fluent Color Emoji system fallback can be installed with `bash fonts/install-fluent-emoji.sh` and removed with `bash fonts/uninstall-fluent-emoji.sh`; see docs/emoji-font-options.md.
 - Sunbird's element-rule CSS cannot resize Discord's native text by applying font-size to its containers. Figtree is a compact alternative to Inter. Sunbird does not expose a supported way to scale Discord's native text size through theme CSS.
