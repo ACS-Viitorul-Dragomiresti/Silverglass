@@ -1,74 +1,227 @@
 /**
  * Silverglass — Discord Phoenix / Sunbird
  * Copyright (C) 2026 ACS-Viitorul-Dragomiresti
- *
  * Wallpaper shader adapted from discord-rice by Plyxen (GPL-3.0-or-later).
- * See LICENSE for the applicable terms.
+ * See LICENSE for applicable terms.
  *
  * @name Silverglass
- * @description Dark graphite Liquid Glass for Discord Phoenix.
+ * @description OLED-black Liquid Glass for Discord Phoenix.
  * @author ACS-Viitorul-Dragomiresti
- * @version 0.3.1
+ * @version 0.4.0
  * @source https://github.com/ACS-Viitorul-Dragomiresti/Silverglass
  * @mode dark
  * @image Silverglass-wallpaper.jpg
- * @param bg_4 color #171a1f background: deepest panels
- * @param bg_3 color #20252c background: panels
- * @param bg_2 color #2a3039 background: controls
- * @param bg_1 color #343c47 background: hover and pressed
- * @param text_1 color #f1f3f5 text: brightest
- * @param text_2 color #d6dce2 text: headings
- * @param text_3 color #b4bdc7 text: normal
- * @param text_4 color #8995a1 text: icons and channels
- * @param text_5 color #697582 text: muted
- * @param border color #aab7c4 borders and highlights
- * @param accent_1 color #b9c8d6 accent: links and text
- * @param accent_2 color #9aabba accent: small elements
- * @param accent_3 color #7e91a3 accent: buttons
- * @param accent_4 color #6c8093 accent: hover
- * @param accent_5 color #586d80 accent: pressed
+ * @param bg_4 color #050608 background: OLED panels
+ * @param bg_3 color #090b0f background: panels
+ * @param bg_2 color #101318 background: controls
+ * @param bg_1 color #171c23 background: hover
+ * @param text_1 color #f2f4f7 brightest text
+ * @param text_2 color #c3cbd5 headings
+ * @param text_3 color #a1abb8 normal text
+ * @param text_4 color #788493 muted text
+ * @param text_5 color #505b68 subtle text
+ * @param border color #6c7886 glass borders
+ * @param accent_1 color #a9b8c8 accent
+ * @param accent_2 color #91a2b4 accent
+ * @param accent_3 color #778b9f accent
+ * @param accent_4 color #62778b accent hover
+ * @param accent_5 color #4d6277 accent pressed
  * @param roundness number 1 0..2 corner roundness
- * @param dim number 0.58 0..1 wallpaper dim
- * @param blur number 10 0..24 wallpaper blur
+ * @param dim number 0.94 0..1 wallpaper dim
+ * @param blur number 12 0..24 wallpaper blur
  * @param grain switch off film grain
  */
 
-/* Silverglass dark palette uses the same semantic token names as Phoenix themes. */
+/* Full Phoenix semantic token map adapted from the working Midnight theme. */
 :root {
-  color-scheme: dark;
   --activity-timebar-progress-background: var(--param-accent_2);
   --app-frame-background: var(--param-bg_3);
   --app-frame-border: var(--param-border)33;
+  --app-message-embed-secondary-text: var(--param-text_2);
   --background-accent: var(--param-bg_2);
   --background-base-low: var(--param-bg_4);
   --background-base-lower: var(--param-bg_4);
   --background-base-lowest: var(--param-bg_4);
   --background-brand: var(--param-accent_2);
   --background-code: var(--param-bg_3);
+  --background-code-addition: #4ab49433;
+  --background-code-deletion: #da7d9b33;
+  --background-feedback-critical: #da7d9b33;
+  --background-feedback-info: #91a2b433;
+  --background-feedback-notification: var(--param-accent_2);
+  --background-feedback-positive: #4ab49433;
+  --background-feedback-warning: #c9ab5633;
   --background-mod-muted: var(--param-border)1a;
   --background-mod-normal: var(--param-bg_2);
   --background-mod-strong: var(--param-bg_1);
   --background-mod-subtle: var(--param-border)1a;
-  --background-scrim: #000000b8;
+  --background-scrim: #000000b2;
+  --background-scrim-lightbox: #000000e6;
   --background-secondary-alt: var(--param-bg_3);
   --background-surface-high: var(--param-bg_3);
   --background-surface-higher: var(--param-bg_3);
   --background-surface-highest: var(--param-bg_3);
+  --badge-notification-background: var(--param-accent_2);
+  --badge-primary-background: var(--param-accent_2);
+  --badge-primary-border: var(--param-accent_2);
+  --badge-primary-text: var(--param-bg_4);
+  --badge-rare-background: var(--param-accent_2)3d;
+  --badge-rare-border-gradient-start: var(--param-accent_2);
   --bg-surface-raised: var(--param-bg_3);
-  --border-focus: var(--param-border)55;
+  --border-feedback-critical: var(--param-border)33;
+  --border-focus: var(--param-border)33;
   --border-muted: var(--param-border)1a;
   --border-normal: var(--param-border)33;
-  --border-strong: var(--param-border)55;
-  --border-subtle: var(--param-border)26;
+  --border-strong: var(--param-border)33;
+  --border-subtle: var(--param-border)33;
+  --button-outline-brand-background-hover: var(--param-accent_2);
+  --button-outline-brand-border-active: var(--param-accent_3);
+  --button-outline-primary-text: var(--param-text_1);
   --card-background-default: var(--param-bg_3);
   --card-secondary-bg: var(--param-bg_2);
   --channel-icon: var(--param-text_4);
+  --channel-text-area-placeholder: var(--param-text_5);
   --channels-default: var(--param-text_4);
-  --channeltextarea-background: var(--param-bg_4)cc;
-  --chat-background-default: transparent;
+  --channeltextarea-background: var(--param-border)33;
+  --chart-mono-3: var(--param-accent_2);
+  --chat-background-default: var(--param-bg_3);
+  --chat-input-send-button-active-background: var(--param-accent_2);
+  --chat-text-muted: var(--param-text_5);
+  --checkbox-background-default: var(--param-bg_2);
+  --checkbox-background-hover: var(--param-bg_1);
+  --checkbox-background-selected-default: var(--param-accent_2);
+  --checkbox-background-selected-hover: var(--param-accent_3);
+  --checkbox-border-active: var(--param-border)33;
+  --checkbox-border-default: var(--param-border)33;
+  --checkbox-border-hover: var(--param-border)33;
+  --checkbox-border-selected-default: #ffffff1a;
+  --checkbox-border-selected-hover: #ffffff1a;
+  --checkbox-icon-active: var(--param-bg_4);
+  --content-inventory-media-seekbar-container: var(--param-bg_1);
+  --content-inventory-overlay-text-primary: var(--param-text_2);
+  --content-inventory-overlay-text-secondary: var(--param-text_3);
+  --control-brand-foreground: var(--param-accent_2);
+  --control-critical-primary-background-active: #a8506f;
+  --control-critical-primary-background-default: #ca6e8c;
+  --control-critical-primary-background-hover: #b95f7d;
+  --control-critical-primary-border-active: #ffffff1a;
+  --control-critical-primary-border-default: #ffffff1a;
+  --control-critical-primary-border-hover: #ffffff1a;
+  --control-critical-primary-icon-active: var(--param-bg_4);
+  --control-critical-primary-icon-default: var(--param-bg_4);
+  --control-critical-primary-icon-hover: var(--param-bg_4);
+  --control-critical-primary-text-active: var(--param-bg_4);
+  --control-critical-primary-text-default: var(--param-bg_4);
+  --control-critical-primary-text-hover: var(--param-bg_4);
+  --control-critical-secondary-background-active: var(--param-text_5);
+  --control-critical-secondary-background-default: var(--param-bg_2);
+  --control-critical-secondary-background-hover: var(--param-bg_1);
+  --control-critical-secondary-border-active: var(--param-border)1a;
+  --control-critical-secondary-border-default: var(--param-border)1a;
+  --control-critical-secondary-border-hover: var(--param-border)1a;
+  --control-critical-secondary-icon-active: #da7d9b;
+  --control-critical-secondary-icon-default: #da7d9b;
+  --control-critical-secondary-icon-hover: #da7d9b;
+  --control-critical-secondary-text-active: #da7d9b;
+  --control-critical-secondary-text-default: #da7d9b;
+  --control-critical-secondary-text-hover: #da7d9b;
+  --control-expressive-background-active: var(--param-text_3);
+  --control-expressive-background-default: var(--param-text_1);
+  --control-expressive-background-hover: var(--param-text_2);
+  --control-expressive-border-active: #ffffff1a;
+  --control-expressive-border-default: #ffffff1a;
+  --control-expressive-border-hover: #ffffff1a;
+  --control-expressive-icon-active: var(--param-bg_4);
+  --control-expressive-icon-default: var(--param-bg_4);
+  --control-expressive-icon-hover: var(--param-bg_4);
+  --control-expressive-text-active: var(--param-bg_4);
+  --control-expressive-text-default: var(--param-bg_4);
+  --control-expressive-text-hover: var(--param-bg_4);
+  --control-icon-only-background-active: var(--param-border)33;
+  --control-icon-only-background-hover: var(--param-border)1a;
+  --control-icon-only-border-active: var(--param-border)1a;
+  --control-icon-only-border-hover: var(--param-border)1a;
+  --control-icon-only-icon-active: var(--param-text_3);
+  --control-icon-only-icon-default: var(--param-text_4);
+  --control-icon-only-icon-hover: var(--param-text_3);
+  --control-overlay-primary-background-active: var(--param-text_3);
+  --control-overlay-primary-background-default: var(--param-text_1);
+  --control-overlay-primary-background-hover: var(--param-text_2);
+  --control-overlay-primary-border-active: #ffffff1a;
+  --control-overlay-primary-border-default: #ffffff1a;
+  --control-overlay-primary-border-hover: #ffffff1a;
+  --control-overlay-primary-icon-active: var(--param-bg_4);
+  --control-overlay-primary-icon-default: var(--param-bg_4);
+  --control-overlay-primary-icon-hover: var(--param-bg_4);
+  --control-overlay-primary-text-active: var(--param-bg_4);
+  --control-overlay-primary-text-default: var(--param-bg_4);
+  --control-overlay-primary-text-hover: var(--param-bg_4);
+  --control-overlay-secondary-background-active: #00000066;
+  --control-overlay-secondary-background-default: #00000080;
+  --control-overlay-secondary-background-hover: #00000099;
+  --control-overlay-secondary-border-active: var(--param-border)1a;
+  --control-overlay-secondary-border-default: var(--param-border)1a;
+  --control-overlay-secondary-border-hover: var(--param-border)1a;
+  --control-overlay-secondary-icon-active: var(--param-text_3);
+  --control-overlay-secondary-icon-default: var(--param-text_3);
+  --control-overlay-secondary-icon-hover: var(--param-text_3);
+  --control-overlay-secondary-text-active: var(--param-text_3);
+  --control-overlay-secondary-text-default: var(--param-text_3);
+  --control-overlay-secondary-text-hover: var(--param-text_3);
+  --control-primary-background-active: var(--param-accent_5);
+  --control-primary-background-default: var(--param-accent_3);
+  --control-primary-background-hover: var(--param-accent_4);
+  --control-primary-border-active: #ffffff1a;
+  --control-primary-border-default: #ffffff1a;
+  --control-primary-border-hover: #ffffff1a;
+  --control-primary-icon-active: var(--param-bg_4);
+  --control-primary-icon-default: var(--param-bg_4);
+  --control-primary-icon-hover: var(--param-bg_4);
+  --control-primary-text-active: var(--param-bg_4);
+  --control-primary-text-default: var(--param-bg_4);
+  --control-primary-text-hover: var(--param-bg_4);
+  --control-secondary-background-active: var(--param-text_5);
+  --control-secondary-background-default: var(--param-bg_2);
+  --control-secondary-background-hover: var(--param-bg_1);
+  --control-secondary-border-active: var(--param-border)1a;
+  --control-secondary-border-default: var(--param-border)1a;
+  --control-secondary-border-hover: var(--param-border)1a;
+  --control-secondary-icon-active: var(--param-text_3);
+  --control-secondary-icon-default: var(--param-text_3);
+  --control-secondary-icon-hover: var(--param-text_3);
+  --control-secondary-text-active: var(--param-text_3);
+  --control-secondary-text-default: var(--param-text_3);
+  --control-secondary-text-hover: var(--param-text_3);
+  --datepicker-range-background-default: var(--param-accent_2)66;
+  --datepicker-range-background-hover: var(--param-accent_2)99;
+  --expressive-gradient-blue-start: var(--param-accent_2)73;
+  --gradient-progress-pill-background: var(--param-text_5);
   --home-background: var(--param-bg_4);
   --icon-default: var(--param-text_4);
+  --icon-feedback-critical: #ec8dab;
+  --icon-feedback-info: #a9b8c8;
+  --icon-feedback-positive: #5bc4a3;
+  --icon-feedback-warning: var(--param-accent_2);
+  --icon-link: var(--param-text_4);
   --icon-muted: var(--param-text_4);
+  --icon-status-dnd: #da7d9b;
+  --icon-status-idle: #c9ab56;
+  --icon-status-offline: var(--param-text_4);
+  --icon-status-online: #4ab494;
+  --icon-strong: var(--param-text_3);
+  --icon-subtle: var(--param-text_4);
+  --icon-voice-muted: var(--param-accent_2);
+  --input-background-default: var(--param-bg_3);
+  --input-background-error-default: #da7d9b19;
+  --input-border-active: var(--param-accent_2);
+  --input-border-default: var(--param-border)1a;
+  --input-border-error-default: #da7d9b;
+  --input-border-hover: var(--param-border)33;
+  --input-placeholder-text-default: var(--param-text_5);
+  --input-text-default: var(--param-text_3);
+  --input-text-error-default: var(--param-text_3);
+  --interactive-accent-background-hover: var(--param-accent_2);
+  --interactive-accent-background-selected: var(--param-accent_2);
   --interactive-background-active: var(--param-border)33;
   --interactive-background-hover: var(--param-border)1a;
   --interactive-background-selected: var(--param-border)33;
@@ -79,32 +232,129 @@
   --interactive-text-active: var(--param-text_3);
   --interactive-text-default: var(--param-text_4);
   --interactive-text-hover: var(--param-text_3);
-  --input-background-default: var(--param-bg_3);
+  --mention-background: var(--param-accent_2)19;
+  --mention-foreground: var(--param-accent_1);
+  --message-background-hover: #0000001a;
+  --message-highlight-background-default: var(--param-accent_2)29;
+  --message-highlight-background-hover: var(--param-accent_2)1f;
+  --message-mentioned-background-default: var(--param-accent_2)19;
+  --message-mentioned-background-hover: var(--param-accent_2)0d;
+  --mobile-legacy-button-secondary-border-default: var(--param-accent_2);
+  --mobile-voice-message-recording-lock-background-active: var(--param-accent_2);
   --modal-background: var(--param-bg_4);
   --modal-footer-background: var(--param-bg_4);
+  --nitro-tab-gradient-inner-ring: var(--param-accent_2)80;
+  --nitro-tab-gradient-outer-ring: var(--param-accent_2)00;
+  --notice-background-critical: var(--param-bg_3);
+  --notice-background-info: #778b9f;
+  --notice-background-positive: #37a585;
+  --notice-background-warning: #b99b46;
+  --notice-text-critical: var(--param-bg_4);
+  --notice-text-info: var(--param-bg_4);
+  --notice-text-positive: var(--param-bg_4);
+  --notice-text-warning: var(--param-bg_4);
+  --polls-victor-fill: #4ab49419;
+  --polls-voted-fill: var(--param-accent_2)19;
+  --progressbar-indicator-background: var(--param-accent_2);
+  --progressbar-track-background: var(--param-bg_2);
+  --quest-home-tab-gradient-blurple-center: var(--param-accent_2);
+  --quest-home-tab-gradient-blurple-inner: var(--param-accent_2)80;
+  --quest-home-tab-gradient-blurple-outer: var(--param-accent_2)00;
+  --quest-home-tab-gradient-indigo-center: var(--param-accent_2);
+  --radio-background-active: var(--param-bg_1);
+  --radio-background-default: var(--param-bg_2);
+  --radio-background-hover: var(--param-bg_1);
+  --radio-background-selected-default: var(--param-accent_2);
+  --radio-background-selected-hover: var(--param-accent_3);
+  --radio-border-active: var(--param-border)33;
+  --radio-border-default: var(--param-border)33;
+  --radio-border-hover: var(--param-border)33;
+  --radio-border-selected-default: #ffffff1a;
+  --radio-border-selected-hover: #ffffff1a;
+  --radio-foreground-active: var(--param-accent_2);
+  --radio-thumb-background-active: var(--param-bg_4);
+  --reaction-background-active: var(--param-border)33;
+  --reaction-background-default: var(--param-border)1a;
+  --reaction-background-hover: var(--param-border)33;
+  --reaction-background-reacted-default: var(--param-accent_2)33;
+  --reaction-background-reacted-hover: var(--param-accent_2)4d;
+  --reaction-border-active: var(--param-border)33;
+  --reaction-border-default: var(--param-border)1a;
+  --reaction-border-hover: var(--param-border)1a;
+  --reaction-border-reacted-default: var(--param-accent_2);
+  --reaction-text-active: var(--param-text_2);
+  --reaction-text-default: var(--param-text_3);
+  --reaction-text-hover: var(--param-text_2);
+  --reaction-text-reacted-default: var(--param-text_1);
+  --redesign-input-control-selected: var(--param-accent_2);
   --scrollbar-auto-thumb: var(--param-bg_1);
   --scrollbar-auto-track: #00000000;
   --scrollbar-thin-thumb: var(--param-bg_1);
   --scrollbar-thin-track: #00000000;
-  --status-online: #45b58b;
-  --status-positive: #45b58b;
-  --status-danger: #e0788c;
-  --status-warning: #d7b76b;
+  --slider-indicator-background: var(--param-accent_2);
+  --slider-track-background: var(--param-bg_2);
+  --spine-default: var(--param-text_5);
+  --standard-tab-gradient-center: var(--param-accent_2);
+  --standard-tab-gradient-inner-ring: var(--param-accent_2)80;
+  --standard-tab-gradient-outer-ring: var(--param-accent_2)00;
+  --status-danger: #da7d9b;
+  --status-online: #4ab494;
+  --status-positive: #4ab494;
+  --status-positive-background: #4ab494;
+  --status-speaking: #4ab494;
+  --status-warning: #c9ab56;
+  --switch-background-default: var(--param-bg_2);
+  --switch-background-hover: var(--param-bg_2);
+  --switch-background-selected-default: var(--param-accent_2);
+  --switch-background-selected-hover: var(--param-accent_2);
+  --switch-border-default: var(--param-border)33;
+  --switch-border-hover: var(--param-border)33;
+  --switch-border-selected-default: var(--param-border)1a;
+  --switch-border-selected-hover: var(--param-border)33;
+  --switch-thumb-background-default: #ffffff;
+  --switch-thumb-background-selected-default: #ffffff;
+  --switch-thumb-icon-active: var(--param-accent_2);
   --text-brand: var(--param-accent_1);
   --text-default: var(--param-text_3);
+  --text-feedback-critical: #ec8dab;
+  --text-feedback-info: var(--param-accent_1);
+  --text-feedback-positive: #5bc4a3;
+  --text-feedback-warning: #d9bb66;
   --text-link: var(--param-accent_1);
   --text-muted: var(--param-text_4);
+  --text-overlay-light: var(--param-bg_4);
+  --text-status-dnd: #da7d9b;
+  --text-status-idle: #c9ab56;
+  --text-status-offline: var(--param-text_4);
+  --text-status-online: #4ab494;
   --text-strong: var(--param-text_2);
   --text-subtle: var(--param-text_4);
-  --white: var(--param-text_1);
-
-  /* Inter will be bundled in the repository's fonts/ directory. */
-  --font-primary: "Inter", "Helvetica Neue", sans-serif;
-  --font-display: "Inter", "Helvetica Neue", sans-serif;
-  --font-code: "SF Mono", "JetBrains Mono", monospace;
-  --radius-scale: var(--param-roundness);
+  --textbox-markdown-syntax: var(--param-text_4);
+  --togglebutton-background-selected: var(--param-accent_2)29;
+  --togglebutton-background-selected-hover: var(--param-accent_2)3d;
+  --togglebutton-border-active: var(--param-accent_2)d6;
+  --togglebutton-border-selected: var(--param-accent_2);
+  --user-profile-background-hover: var(--param-border)1a;
+  --user-profile-border: var(--param-border)33;
+  --user-profile-note-background-focus: var(--param-bg_4);
+  --user-profile-overlay-background: var(--param-bg_4);
+  --user-profile-overlay-background-hover: var(--param-border)1a;
+  --user-profile-toolbar-background: var(--param-bg_3);
+  --user-profile-toolbar-border: var(--param-border)33;
+  --white: var(--param-bg_4);
 }
 
+/* Keep the wallpaper subtle enough to preserve OLED contrast. */
+#workspace {
+  background: rgba(0, 0, 0, 0.88);
+}
+
+#app-body {
+  font-family: "Inter", "Helvetica Neue", sans-serif;
+  --font-emoji: "Noto Color Emoji", "Twemoji Mozilla", sans-serif;
+}
+
+/* Inter is loaded locally when the font asset is present in fonts/. */
 @font-face {
   font-family: "Inter";
   src: url("fonts/Inter-Variable.woff2") format("woff2");
@@ -113,17 +363,6 @@
   font-display: swap;
 }
 
-/* Darken and desaturate the wallpaper itself, not just the UI surfaces. */
-#workspace {
-  background: rgba(5, 7, 10, var(--param-dim));
-}
-
-#app-body {
-  font-family: "Inter", "Helvetica Neue", sans-serif;
-  --font-emoji: "Noto Color Emoji", "Twemoji Mozilla", sans-serif;
-}
-
-/* Shader follows below, preserving the already-tested Sunbird sampling path. */
 @shader background {
 fn silverglass_noise(p: vec2f) -> f32 {
    var q = fract(vec3f(p.x, p.y, p.x) * 0.1031);
@@ -160,10 +399,10 @@ fn main(@builtin(position) pos: vec4f) -> @location(0) vec4f {
    color = mix(vec3f(luminance), color, 0.22);
 
    /* Bring the overall image down from icy white to soft graphite-silver. */
-   let exposure = 0.78 - sunbird.param.dim * 0.18;
-   color = color * exposure + vec3f(0.075, 0.082, 0.090);
+   let exposure = 0.035 + (1.0 - sunbird.param.dim) * 0.10;
+   color = color * exposure + vec3f(0.002, 0.003, 0.004);
 
-   let grain = (silverglass_noise(floor(pos.xy / sunbird.scale)) - 0.5) * 0.018 * sunbird.param.grain;
+   let grain = (silverglass_noise(floor(pos.xy / sunbird.scale)) - 0.5) * 0.006 * sunbird.param.grain;
    return vec4f(clamp(color + grain, vec3f(0.0), vec3f(1.0)), 1.0);
 }
 }
