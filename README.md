@@ -52,7 +52,7 @@ The current experimental build is themes/Silverglass-dev.theme.css. Copy that fi
 
 ### One-click updates
 
-After downloading the repository ZIP once, run `bash tools/install-updater.sh`. It installs a KDE application-menu entry named **Silverglass Updater**. Open it whenever you want to check GitHub for updated theme CSS and fonts. It updates the theme files in Sunbird's themes directory; then switch away from Silverglass and back, or reload Sunbird.
+After downloading the repository ZIP once, run `bash tools/install-updater.sh`. It installs a KDE application-menu entry named **Silverglass Updater**. Open it whenever you want to check GitHub for updated theme CSS and fonts. It updates the theme files in Sunbird's themes directory, and checks that Silverglass-wallpaper.jpg is beside the theme CSS. If the wallpaper is missing, it asks you to select your existing image and copies it into the correct folder. Then switch away from Silverglass and back, or reload Sunbird.
 
 The updater also checks for the system emoji font. On CachyOS, Noto Color Emoji is available as the official `noto-fonts-emoji` package; it is installed separately because emoji rendering uses the system font fallback rather than a theme-local font face.
 
