@@ -15,3 +15,8 @@ Sunbird's Phoenix element-rule selector language is based on Discord's element-I
 ## Remaining implementation step
 
 Inspect a real Phoenix avatar's component path and status SVG in DevTools. Then target the Phoenix component path with supported Sunbird selectors. Do not apply a single green ring to every avatar: online, idle, DND, offline, invisible, and streaming need their own state colors.
+
+
+## What is needed to finish the ring
+
+Send a DevTools Elements screenshot with one avatar expanded far enough to show the avatar image/container and the status element that overlaps it. Ideally show one Online avatar and one Idle or Do Not Disturb avatar. The exact Phoenix path and node type are needed before writing a status-dependent ring rule. A generic border on every Avatar would not reproduce RadialStatus correctly.
