@@ -30,6 +30,10 @@ jobs:
         working-directory: radial-status/native
         run: |
           set -euo pipefail
+          # The parent config is for the wasm32 plugin wrapper only. It sets
+          # build-std = ["panic_abort", "std"], which must not reach the native
+          # x86-64 library or rustc will compile a duplicate core/std.
+          mv ../.cargo/config.toml "$RUNNER_TEMP/radial-status-wasm-cargo-config.toml"
           cargo +nightly-2026-11-20 clippy --all-targets --target x86_64-unknown-linux-gnu -- -D warnings
           cargo +nightly-2026-11-20 test --target x86_64-unknown-linux-gnu
           cargo +nightly-2026-11-20 build --release --target x86_64-unknown-linux-gnu
