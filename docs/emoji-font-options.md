@@ -1,35 +1,21 @@
-# Emoji font options
+# Emoji replacement in Sunbird
 
-## Apple Color Emoji
+## What the supplied BetterDiscord theme actually does
 
-Apple Color Emoji is proprietary Apple software. Silverglass will not bundle, extract or redistribute Apple's font binaries. A theme CSS file cannot legally turn a macOS system font into a redistributable theme asset.
+EmojiReplace is not simply a font switch. Its Apple stylesheet imports sprite-sheet rules and large per-emoji mappings. It matches Discord's generated CSS classes and SVG asset URLs, then replaces each image with an Apple-style PNG using declarations such as `content: url(...)` and `background-image: url(...)`.
 
-## Best open alternative
+That relies on browser CSS features and Discord DOM details which Sunbird's theme engine does not expose.
 
-[Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) is MIT-licensed artwork and has a dimensional, colourful style that is closer to the polished look requested than flat Twemoji-style artwork.
+## Sunbird limitations
 
-A community webfont build provides `FluentEmojiColor.ttf`, but the complete font is about 88 MB. Sunbird's theme-local font loader rejects individual files above 64 MiB, and the theme's `@font-face` support only remaps Discord's main and monospace font families. It does not configure Unicode emoji fallback.
+Sunbird does not read `@import` in a theme. Its selector language has no arbitrary CSS class selectors or `[src=...]` / `[style*=...]` matching, and its supported element-rule properties do not include the image replacement operations this theme depends on. Its `content` property is text-only; it is not CSS `content: url(...)`.
 
-The workable route is therefore a user-installed system font and a Fontconfig emoji fallback preference. That changes emoji fallback for other desktop applications too, not just Discord. It must be treated as an optional system-wide change, not as part of the theme CSS.
+Unicode emoji in Phoenix's desktop message renderer are drawn as text glyphs, while custom server emoji are image assets. A faithful Apple-provider replacement therefore needs renderer-level support or a compatible companion plugin, not a theme-only CSS rule.
 
-## Install the optional Fluent Color Emoji fallback
+## Apple artwork
 
-From the repository root on CachyOS, run:
+Apple's emoji artwork is proprietary. Silverglass will not bundle Apple's font or image assets. The supplied EmojiReplace theme uses remote Apple-style PNG assets, but its original BetterDiscord CSS cannot be pasted into Sunbird. A separate, legally distributable asset source or user-provided assets and a renderer integration would be needed.
 
-```fish
-bash fonts/install-fluent-emoji.sh
-```
+## Current status
 
-The script asks before downloading the font, verifies that Fontconfig recognizes it as **Fluent Emoji Color**, installs it under `~/.local/share/fonts`, creates a user-level emoji alias, and refreshes the font cache. Restart Discord Phoenix to test the fallback.
-
-To undo the change:
-
-```fish
-bash fonts/uninstall-fluent-emoji.sh
-```
-
-This changes the generic emoji fallback for other desktop applications too. It does not replace Discord's custom server emojis, stickers, or emoji images embedded in messages.
-
-## Current behaviour
-
-Silverglass keeps Figtree as Discord's main UI font. Emoji remain on the operating system's configured colour-emoji fallback until an optional system font is chosen and tested on the user's CachyOS installation.
+Apple-style emoji replacement is **not implemented**. Fluent Emoji was previously suggested as a fallback, but it is not equivalent to Apple's artwork and is not considered completion of this feature.
