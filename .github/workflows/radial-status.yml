@@ -23,16 +23,16 @@ jobs:
       sha256: ${{ steps.native.outputs.sha256 }}
     steps:
       - uses: actions/checkout@v4
-      - name: Install stable Rust
-        run: rustup toolchain install stable --profile minimal --component clippy --target x86_64-unknown-linux-gnu
+      - name: Install the pinned nightly toolchain
+        run: rustup toolchain install nightly-2026-11-20 --profile minimal --component rust-src --component clippy --target x86_64-unknown-linux-gnu --target wasm32-unknown-unknown
       - name: Check, test and build
         id: native
         working-directory: radial-status/native
         run: |
           set -euo pipefail
-          cargo +stable clippy --all-targets -- -D warnings
-          cargo +stable test
-          cargo +stable build --release --target x86_64-unknown-linux-gnu
+          cargo +nightly-2026-11-20 clippy --all-targets --target x86_64-unknown-linux-gnu -- -D warnings
+          cargo +nightly-2026-11-20 test --target x86_64-unknown-linux-gnu
+          cargo +nightly-2026-11-20 build --release --target x86_64-unknown-linux-gnu
           mkdir -p "$RUNNER_TEMP/radial-status"
           cp target/x86_64-unknown-linux-gnu/release/libsilverglass_radial_status_native.so \
             "$RUNNER_TEMP/radial-status/radial-status-linux-x86_64.so"
@@ -89,5 +89,4 @@ jobs:
           name: silverglass-radial-status-dev
           path: |
             radial-status/dist/radial-status.wasm
-            radial-status/native/target/x86_64-unknown-linux-gnu/release/libsilverglass_radial_status_native.so
           if-no-files-found: error
