@@ -1,6 +1,6 @@
 # Silverglass
 
-A custom light, Liquid Glass-inspired theme for Discord Phoenix, powered by Sunbird.
+A custom dark, Liquid Glass-inspired theme for Discord Phoenix, powered by Sunbird.
 
 > **Status:** Early development. The theme is being built and tested against Discord Phoenix on CachyOS.
 
@@ -26,7 +26,7 @@ Any reused code must comply with its original project's license and attribution 
 ## Repository layout
 
 ```text
-themes/       Sunbird-importable theme files
+themes/       Sunbird-importable theme files, plus the install-ready fonts/ folder
 assets/       Wallpaper and other original visual assets
 docs/         Development notes, compatibility and design decisions
 ```
@@ -47,11 +47,11 @@ Sunbird's theme parser and supported element rules differ from browser-based Dis
 
 ## Installation
 
-The current experimental build is themes/Silverglass-dev.theme.css. It uses bundled Inter fonts from fonts/ (SIL OFL 1.1). Keep Silverglass-wallpaper.jpg in Sunbird's themes resource directory. Import the development theme separately from the stable theme while testing. During development, import the theme CSS through Sunbird's Themes interface and keep required image assets in Sunbird's themes resource directory, using the exact filename declared by the theme.
+The current experimental build is themes/Silverglass-dev.theme.css. Copy that file and the contents of themes/fonts/ into Sunbird's themes resource directory so the fonts/ folder sits beside the theme CSS. Keep Silverglass-wallpaper.jpg in the same directory. Then import Silverglass-dev.theme.css through Sunbird's Themes interface and enable Silverglass Dev. This is a development build, not a release.
 
 ## License
 
-License to be selected before public distribution. See upstream licenses before reusing any code.
+The theme includes a GPL-3.0-or-later shader adaptation and preserves Midnight's MIT notice in licenses/Midnight-MIT.txt. Bundled Inter font files are separately licensed under SIL OFL 1.1 in themes/fonts/OFL.txt.
 
 
 ## Compatibility notes
