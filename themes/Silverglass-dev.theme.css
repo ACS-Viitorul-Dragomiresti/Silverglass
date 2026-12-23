@@ -347,25 +347,24 @@
 :root {
   --midnight-text-0: var(--param-bg_4);
   --midnight-text-1: var(--param-text_1);
-  --midnight-bg-3: rgba(28, 31, 38, 0.82);
-  --midnight-bg-4: rgba(22, 24, 29, 0.91);
+  --midnight-bg-3: rgba(22, 25, 32, 0.58);
+  --midnight-bg-4: rgba(10, 12, 17, 0.70);
   --midnight-accent-2: var(--param-accent_2);
   --midnight-accent-3: var(--param-accent_3);
   --midnight-accent-4: var(--param-accent_4);
-  --midnight-border: rgba(190, 201, 214, 0.20);
+  --midnight-border: rgba(190, 201, 214, 0.25);
   --radius-scale: 1;
 }
 
-/* Bundled Inter family; the font loader uses each file's intrinsic weight. */
-@font-face { font-family: "Inter"; src: url("fonts/Inter-Regular.ttf"); }
-@font-face { font-family: "Inter"; src: url("fonts/Inter-Medium.ttf"); }
-@font-face { font-family: "Inter"; src: url("fonts/Inter-SemiBold.ttf"); }
-@font-face { font-family: "Inter"; src: url("fonts/Inter-Bold.ttf"); }
-@font-face { font-family: "gg sans"; src: local("Inter"); }
+/* Compact system typography: Figtree keeps the UI closer to an Apple-style scale.
+   Sunbird maps these faces directly onto Discord's gg sans family. */
+@font-face { font-family: "gg sans"; src: url("fonts/Figtree-Regular.ttf"); }
+@font-face { font-family: "gg sans"; src: url("fonts/Figtree-Medium.ttf"); }
+@font-face { font-family: "gg sans"; src: url("fonts/Figtree-SemiBold.ttf"); }
+@font-face { font-family: "gg sans"; src: url("fonts/Figtree-Bold.ttf"); }
+@font-face { font-family: "gg sans"; src: url("fonts/Figtree-ExtraBold.ttf"); }
 
-/* Color emoji are supplied by the operating system's emoji fallback.
-   Apple's Color Emoji font is proprietary and is not bundled here. */
-
+/* Unicode emoji use the OS emoji fallback; install noto-fonts-emoji on CachyOS. */
 
 /* The element rules. */
 
@@ -492,7 +491,7 @@
 
 /* Dark floating composer with a restrained glass edge. */
 #composer-backing {
-  background: rgba(16, 19, 24, 0.92);
+  background: rgba(10, 12, 17, 0.76);
   border: 1px solid rgba(190, 201, 214, 0.20);
   border-radius: 14px;
 }
