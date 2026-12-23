@@ -26,12 +26,15 @@ impl Plugin for RadialStatus {
             return Err("this build has no Linux x86-64 native library".to_owned());
         };
 
-        native::load(url.to_owned(), sha256.to_owned())
-            .await
-            .inspect_err(|_| {
-                ui::toast("Silverglass Radial Status could not hook this Discord build");
-            })?;
-
-        Ok(())
+        match native::load(url.to_owned(), sha256.to_owned()).await {
+            Ok(_) => Ok(()),
+            Err(error) => {
+                // Preserve the host's actual failure reason. A generic toast hides whether the
+                // failure was consent, download, checksum, ABI loading, or the Discord locator.
+                let message = format!("Silverglass Radial Status failed: {error}");
+                ui::toast(&message);
+                Err(error)
+            }
+        }
     }
 }
