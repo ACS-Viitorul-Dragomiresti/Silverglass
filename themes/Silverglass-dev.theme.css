@@ -13,6 +13,8 @@
  * @source https://github.com/ACS-Viitorul-Dragomiresti/Silverglass
  * @mode dark
  * @image Silverglass-wallpaper.jpg
+ * @param blur number 12 0..24 Wallpaper blur
+ * @param grain switch off Film grain
  * @param bg_4 color #16181d background: panels
  * @param bg_3 color #1c1f26 background: secondary
  * @param bg_2 color #23272f background: buttons
@@ -27,11 +29,6 @@
  * @param accent_2 color #a4b1bd accent: small elements
  * @param accent_3 color #8b9aa8 accent: buttons
  * @param accent_4 color #72818f accent: buttons, hovered
- * @param accent_5 color #5b6977 accent: buttons, pressed
- * @param roundness number 1 0..2 corner roundness
- * @param dim number 0.90 0..1 wallpaper dim
- * @param blur number 12 0..24 wallpaper blur
- * @param grain switch off film grain
  */
 
 /* Midnight's Phoenix semantic token map, with Silverglass neutral accents. */
@@ -170,7 +167,7 @@
   --control-overlay-secondary-text-active: var(--param-text_3);
   --control-overlay-secondary-text-default: var(--param-text_3);
   --control-overlay-secondary-text-hover: var(--param-text_3);
-  --control-primary-background-active: var(--param-accent_5);
+  --control-primary-background-active: #5b6977;
   --control-primary-background-default: var(--param-accent_3);
   --control-primary-background-hover: var(--param-accent_4);
   --control-primary-border-active: #ffffff1a;
@@ -355,7 +352,7 @@
   --midnight-accent-3: var(--param-accent_3);
   --midnight-accent-4: var(--param-accent_4);
   --midnight-border: rgba(190, 201, 214, 0.20);
-  --radius-scale: var(--param-roundness);
+  --radius-scale: 1;
 }
 
 /* Bundled Inter family; the font loader uses each file's intrinsic weight. */
@@ -503,13 +500,13 @@
 #chat-item > #msg { margin-left: 4px; border-radius: 11px; }
 
 @shader background {
-fn silverglass_noise(p: vec2f) -> f32 {
+fn rice_noise(p: vec2f) -> f32 {
    var q = fract(vec3f(p.x, p.y, p.x) * 0.1031);
    q = q + dot(q, vec3f(q.y, q.z, q.x) + 33.33);
    return fract((q.x + q.y) * q.z);
 }
 
-fn silverglass_picture(pos: vec2f) -> vec3f {
+fn rice_picture(pos: vec2f) -> vec3f {
    let uv = sunbird_cover(pos);
    let radius = sunbird.param.blur * sunbird.scale;
    if (radius < 0.5) {
@@ -531,7 +528,7 @@ fn silverglass_picture(pos: vec2f) -> vec3f {
 @fragment
 fn main(@builtin(position) pos: vec4f) -> @location(0) vec4f {
    let p = pos.xy / sunbird.resolution;
-   var color = silverglass_picture(pos.xy);
+   var color = rice_picture(pos.xy);
 
    // shade: darker around the top right, then towards the edges
    let sky = 0.4 * (1.0 - clamp(length((p - vec2f(0.7, 0.0)) / vec2f(0.6, 0.8)), 0.0, 1.0));
@@ -539,7 +536,7 @@ fn main(@builtin(position) pos: vec4f) -> @location(0) vec4f {
    color = color * (1.0 - sky) * (1.0 - edge);
 
    // grain: the same for a pixel every frame, so it does not flicker
-   let grain = (silverglass_noise(floor(pos.xy / sunbird.scale)) - 0.5) * 0.035 * sunbird.param.grain;
+   let grain = (rice_noise(floor(pos.xy / sunbird.scale)) - 0.5) * 0.035 * sunbird.param.grain;
    return vec4f(clamp(color + grain, vec3f(0.0), vec3f(1.0)), 1.0);
 }
 }
