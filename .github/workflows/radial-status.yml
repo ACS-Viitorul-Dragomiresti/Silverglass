@@ -60,7 +60,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install the pinned plugin toolchain
-        run: rustup toolchain install
+        run: rustup toolchain install nightly-2026-11-20 --profile minimal --component rust-src --target wasm32-unknown-unknown
       - name: Install wasm-opt
         run: |
           cd "$RUNNER_TEMP"
@@ -74,7 +74,7 @@ jobs:
         run: |
           rev=$(grep -oP 'sunbird-sdk = .*rev = "\K[a-f0-9]+' radial-status/Cargo.toml)
           cd "$RUNNER_TEMP"
-          cargo install --locked --git https://github.com/sunbird-tools/sunbird --rev "$rev" plugin-pack
+          cargo +nightly-2026-11-20 install --locked --git https://github.com/sunbird-tools/sunbird --rev "$rev" plugin-pack
       - name: Package native-backed plugin
         env:
           RADIAL_STATUS_NATIVE_LINUX_X86_64_URL: https://github.com/ACS-Viitorul-Dragomiresti/Silverglass/releases/download/radial-status-dev/radial-status-linux-x86_64.so
