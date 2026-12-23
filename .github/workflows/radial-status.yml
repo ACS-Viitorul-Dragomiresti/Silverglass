@@ -51,12 +51,12 @@ jobs:
       - name: Publish native library to the repository
         run: |
           set -euo pipefail
-          mkdir -p radial-status/artifacts
+          mkdir -p "radial-status/artifacts/$GITHUB_SHA"
           install -m 644 "$RUNNER_TEMP/radial-status/radial-status-linux-x86_64.so" \
-            radial-status/artifacts/radial-status-linux-x86_64.so
+            "radial-status/artifacts/$GITHUB_SHA/radial-status-linux-x86_64.so"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add radial-status/artifacts/radial-status-linux-x86_64.so
+          git add "radial-status/artifacts/$GITHUB_SHA/radial-status-linux-x86_64.so"
           if git diff --cached --quiet; then
             echo "Native library is unchanged; no repository commit needed."
             exit 0
@@ -97,7 +97,7 @@ jobs:
           cargo +nightly-2026-11-20 install --locked --git https://github.com/sunbird-tools/sunbird --rev "$rev" plugin-pack
       - name: Package native-backed plugin
         env:
-          RADIAL_STATUS_NATIVE_LINUX_X86_64_URL: https://raw.githubusercontent.com/ACS-Viitorul-Dragomiresti/Silverglass/main/radial-status/artifacts/radial-status-linux-x86_64.so
+          RADIAL_STATUS_NATIVE_LINUX_X86_64_URL: https://raw.githubusercontent.com/ACS-Viitorul-Dragomiresti/Silverglass/main/radial-status/artifacts/${{ github.sha }}/radial-status-linux-x86_64.so
           RADIAL_STATUS_NATIVE_LINUX_X86_64_SHA256: ${{ needs.native.outputs.sha256 }}
         run: |
           set -euo pipefail
