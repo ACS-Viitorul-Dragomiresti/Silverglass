@@ -366,10 +366,39 @@
 
 /* Unicode emoji use the OS emoji fallback; install noto-fonts-emoji on CachyOS. */
 
+/* Translucent semantic surfaces: Midnight's original opaque tokens were hiding the shader.
+   These values keep the OLED graphite tint while allowing the blurred wallpaper through. */
+:root {
+  --background-accent: rgba(26, 31, 40, 0.48);
+  --background-base-low: rgba(10, 12, 17, 0.52);
+  --background-base-lower: rgba(7, 9, 13, 0.60);
+  --background-base-lowest: rgba(5, 6, 9, 0.68);
+  --background-secondary-alt: rgba(17, 21, 29, 0.46);
+  --background-surface-high: rgba(17, 21, 29, 0.48);
+  --background-surface-higher: rgba(20, 24, 33, 0.54);
+  --background-surface-highest: rgba(23, 28, 38, 0.60);
+  --bg-surface-raised: rgba(17, 21, 29, 0.54);
+  --background-code: rgba(11, 14, 19, 0.70);
+  --background-mod-normal: rgba(26, 31, 40, 0.38);
+  --background-mod-strong: rgba(34, 40, 51, 0.50);
+  --background-mod-subtle: rgba(190, 201, 214, 0.055);
+  --background-mod-muted: rgba(190, 201, 214, 0.035);
+  --card-background-default: rgba(12, 15, 21, 0.48);
+  --card-secondary-bg: rgba(20, 25, 34, 0.42);
+  --chat-background-default: rgba(6, 8, 12, 0.24);
+  --home-background: rgba(7, 9, 13, 0.52);
+  --channeltextarea-background: rgba(8, 11, 16, 0.62);
+  --input-background-default: rgba(13, 17, 24, 0.58);
+  --modal-background: rgba(7, 9, 13, 0.82);
+  --modal-footer-background: rgba(7, 9, 13, 0.82);
+  --user-profile-overlay-background: rgba(7, 9, 13, 0.58);
+  --user-profile-toolbar-background: rgba(14, 18, 25, 0.58);
+}
+
 /* The element rules. */
 
 /* Window backdrop. Midnight's backdrop (bg-3) is lighter than its panels (bg-4). */
-#workspace { background: rgba(0, 0, 0, var(--param-dim)); }
+#workspace { background: transparent; }
 
 /* The panel look: every region is its own rounded, outlined panel on the backdrop. Discord clips what is inside to the rounded corners only when both axes clip. */
 #rail-nav > #rail,
@@ -483,7 +512,7 @@
 #guild-header > div:nth-child(3) svg { color: var(--midnight-text-1); }
 
 
-/* Silverglass panel finish: Midnight geometry, with translucency over the dimmed shader. */
+/* Silverglass panel finish: Midnight geometry, with translucency over the wallpaper shader. */
 #chat-pane, #sidebar-nav, #member-list-aside, #friends-active-now,
 #friends-tab-panel, #dm-profile-aside, #thread-header, #forum-page {
   border-color: rgba(190, 201, 214, 0.20);
@@ -491,7 +520,7 @@
 
 /* Dark floating composer with a restrained glass edge. */
 #composer-backing {
-  background: rgba(10, 12, 17, 0.76);
+  background: rgba(10, 12, 17, 0.58);
   border: 1px solid rgba(190, 201, 214, 0.20);
   border-radius: 14px;
 }
