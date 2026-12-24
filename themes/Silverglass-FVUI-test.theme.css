@@ -9,7 +9,7 @@
  * @name Silverglass Dev — FVUI Test
  * @description Experimental FVUI-inspired hover feedback and floating title island for Silverglass.
  * @author ACS-Viitorul-Dragomiresti
- * @version 0.4.3-fvui-test
+ * @version 0.4.4-fvui-test
  * @source https://github.com/ACS-Viitorul-Dragomiresti/Silverglass
  * @mode dark
  * @image Silverglass-wallpaper.jpg
@@ -558,55 +558,58 @@
    This is a preview clone; the original Dev theme is untouched.
    ============================================================ */
 
-/* Channel and DM rows: target the named inner container only.
-   The outer direct child is the complete row, so deliberately do not style it.
-   Sunbird only applies :hover to named containers; this stays on the inner
-   named child rather than matching every named ancestor/descendant. */
-#channels > div[id] > div[id]:hover,
-#dm-list > div[id] > div[id]:hover {
-  background: rgba(148, 176, 204, 0.16);
-  border: 1px solid rgba(180, 202, 224, 0.28);
-  border-radius: 9px;
+/* Individual DM hover: Phoenix's actual list path is
+   #dm-list > #dm-item > #dm-wrap > hosted Inert > hosted ListItem > #el > #dm.
+   Target only the inner #dm container, never #dm-wrap or the ListItem row. */
+#dm-list #dm:hover {
+  background: rgba(148, 176, 204, 0.17);
+  border: 1px solid rgba(180, 202, 224, 0.30);
+  border-radius: 999px;
 }
 
-/* Compact centered title island. Sunbird's element rules do not implement
-   width: fit-content or CSS transforms, so use a fixed desktop width with a
-   responsive maximum and auto margins to center it. The controls stay native. */
-#channel-header,
-#thread-header {
-  width: 760px;
-  max-width: 90%;
+/* The outer header stays transparent. The hosted Clickable is the actual
+   content group holding #sunbird-header-1 and the toolbar buttons. Escaped
+   colons are required because they are part of this Phoenix element ID. */
+#channel-header {
+  background: transparent;
+  border-width: 0;
+  padding: 0;
+}
+
+/* Content-sized island: auto width + no flex growth + auto side margins
+   lets the child hug its contents and sit in the centre of the full header. */
+#channel-header > #leyline\:\:hosted\:\:clickable\:\:Clickable {
+  width: auto;
+  max-width: 92%;
+  min-width: 0;
+  flex-grow: 0;
+  flex-shrink: 1;
   margin-left: auto;
   margin-right: auto;
-  margin-top: 6px;
-  margin-bottom: 6px;
-  padding-left: 12px;
-  padding-right: 12px;
-  background: rgba(10, 15, 23, 0.82);
-  border: 1px solid rgba(190, 207, 225, 0.26);
+  padding: 8px 14px;
+  gap: 8px;
+  background: rgba(10, 15, 23, 0.84);
+  border: 1px solid rgba(190, 207, 225, 0.28);
   border-radius: 999px;
-  justify-content: space-between;
 }
 
-/* The island's top edge gets a restrained glass reflection. */
-#channel-header::before,
-#thread-header::before {
+/* FVUI-like hover lift applies to the island only. */
+#channel-header > #leyline\:\:hosted\:\:clickable\:\:Clickable:hover {
+  background: rgba(18, 26, 38, 0.93);
+  border-color: rgba(202, 218, 234, 0.46);
+}
+
+/* Fine upper reflection is attached to the island, not the full-width bar. */
+#channel-header > #leyline\:\:hosted\:\:clickable\:\:Clickable::before {
   content: "";
   position: absolute;
   top: 0;
-  left: 24px;
-  right: 24px;
+  left: 22px;
+  right: 22px;
   height: 1px;
   background: rgba(235, 243, 250, 0.20);
   border-radius: 1px;
   opacity: 0.9;
-}
-
-/* Hovering the island lifts only its own tint and silver outline. */
-#channel-header:hover,
-#thread-header:hover {
-  background: rgba(18, 26, 38, 0.92);
-  border-color: rgba(202, 218, 234, 0.42);
 }
 
 /* Search and toolbar controls remain inside the island; their native hover
