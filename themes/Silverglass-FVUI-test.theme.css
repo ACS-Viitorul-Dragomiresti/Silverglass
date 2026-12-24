@@ -9,7 +9,7 @@
  * @name Silverglass Dev — FVUI Test
  * @description Experimental FVUI-inspired hover feedback and floating title island for Silverglass.
  * @author ACS-Viitorul-Dragomiresti
- * @version 0.4.2-fvui-test
+ * @version 0.4.3-fvui-test
  * @source https://github.com/ACS-Viitorul-Dragomiresti/Silverglass
  * @mode dark
  * @image Silverglass-wallpaper.jpg
@@ -558,56 +558,55 @@
    This is a preview clone; the original Dev theme is untouched.
    ============================================================ */
 
-/* Channel and DM rows: a slightly wider, softly lit glass pill on hover.
-   Sunbird supports :hover on named containers (div[id]); it does not support
-   CSS transitions/transforms, so this state change is immediate, not animated. */
-#channels div[id]:hover,
-#dm-list div[id]:hover {
-  background: rgba(148, 176, 204, 0.13);
-  border: 1px solid rgba(180, 202, 224, 0.24);
-  border-radius: 10px;
-  margin-left: -3px;
-  margin-right: -3px;
-  padding-left: 6px;
-  padding-right: 6px;
+/* Channel and DM rows: target the named inner container only.
+   The outer direct child is the complete row, so deliberately do not style it.
+   Sunbird only applies :hover to named containers; this stays on the inner
+   named child rather than matching every named ancestor/descendant. */
+#channels > div[id] > div[id]:hover,
+#dm-list > div[id] > div[id]:hover {
+  background: rgba(148, 176, 204, 0.16);
+  border: 1px solid rgba(180, 202, 224, 0.28);
+  border-radius: 9px;
 }
 
-/* The title/search row becomes a floating glass island.
-   It stays readable and keeps every control visible; FVUI's delayed
-   slide-out/slide-in of child controls relies on transform/transition and
-   parent-to-child hover selectors, which Sunbird's theme rules don't expose. */
+/* Compact centered title island. Sunbird's element rules do not implement
+   width: fit-content or CSS transforms, so use a fixed desktop width with a
+   responsive maximum and auto margins to center it. The controls stay native. */
 #channel-header,
 #thread-header {
-  margin-left: 10px;
-  margin-right: 10px;
-  margin-top: 4px;
-  margin-bottom: 4px;
-  padding-left: 10px;
-  padding-right: 10px;
-  background: rgba(10, 15, 23, 0.78);
-  border: 1px solid rgba(190, 207, 225, 0.22);
-  border-radius: 18px;
+  width: 760px;
+  max-width: 90%;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 6px;
+  margin-bottom: 6px;
+  padding-left: 12px;
+  padding-right: 12px;
+  background: rgba(10, 15, 23, 0.82);
+  border: 1px solid rgba(190, 207, 225, 0.26);
+  border-radius: 999px;
+  justify-content: space-between;
 }
 
-/* Hovering the island lifts its silver edge and tint slightly. */
-#channel-header:hover,
-#thread-header:hover {
-  background: rgba(18, 26, 38, 0.88);
-  border-color: rgba(202, 218, 234, 0.38);
-}
-
-/* A restrained top-edge reflection, rather than a bright white slab. */
+/* The island's top edge gets a restrained glass reflection. */
 #channel-header::before,
 #thread-header::before {
   content: "";
   position: absolute;
   top: 0;
-  left: 18px;
-  right: 18px;
+  left: 24px;
+  right: 24px;
   height: 1px;
-  background: rgba(235, 243, 250, 0.18);
+  background: rgba(235, 243, 250, 0.20);
   border-radius: 1px;
-  opacity: 0.8;
+  opacity: 0.9;
+}
+
+/* Hovering the island lifts only its own tint and silver outline. */
+#channel-header:hover,
+#thread-header:hover {
+  background: rgba(18, 26, 38, 0.92);
+  border-color: rgba(202, 218, 234, 0.42);
 }
 
 /* Search and toolbar controls remain inside the island; their native hover
