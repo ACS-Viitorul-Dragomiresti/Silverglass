@@ -9,7 +9,7 @@
  * @name Silverglass Dev — FVUI Test
  * @description Experimental FVUI-inspired hover feedback and floating title island for Silverglass.
  * @author ACS-Viitorul-Dragomiresti
- * @version 0.4.4-fvui-test
+ * @version 0.4.5-fvui-test
  * @source https://github.com/ACS-Viitorul-Dragomiresti/Silverglass
  * @mode dark
  * @image Silverglass-wallpaper.jpg
@@ -576,10 +576,10 @@
   padding: 0;
 }
 
-/* Content-sized island: auto width + no flex growth + auto side margins
-   lets the child hug its contents and sit in the centre of the full header. */
+/* Compact island: no flex growth, a responsive max-width and auto side
+   margins let the hosted content group use its intrinsic width and sit centred.
+   No explicit width is set: Sunbird does not accept width:auto. */
 #channel-header > #leyline\:\:hosted\:\:clickable\:\:Clickable {
-  width: auto;
   max-width: 92%;
   min-width: 0;
   flex-grow: 0;
