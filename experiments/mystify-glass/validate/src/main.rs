@@ -1,4 +1,4 @@
-use std::{fs, path::Path};
+use std::fs;
 
 const WGSL_PATH: &str = "experiments/mystify-glass/mystify-glass.wgsl";
 const THEME_PATH: &str = "themes/Silverglass-Mystify-test.theme.css";
@@ -66,7 +66,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let module = match naga::front::wgsl::parse_str(&source) {
         Ok(module) => module,
         Err(error) => {
-            error.emit_to_stderr(&source);
+            eprintln!("{}", error.emit_to_string(&source));
             return Err("WGSL parser rejected the Mystify glass shader".into());
         }
     };
