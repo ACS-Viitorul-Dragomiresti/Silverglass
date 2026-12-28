@@ -12,27 +12,15 @@ The experimental glass shader in this directory adapts optical and geometric ide
 
 The adapted portions are the continuous squircle signed-distance field, the quarter-circle bevel/lens profile, and the directional rim-lighting approach. Silverglass does not copy the full rust-glass renderer or its WGPU pipeline.
 
-MIT license notice:
-
-Copyright (c) 2026 Mystify contributors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+Full license texts are preserved in `LICENSES/Mystify-MIT.txt` and
+`LICENSES/rust-glass-MIT.txt`. The two copyright notices are retained there.
 
 ## Discord-Rice wallpaper sampling
 
 The 13-tap wallpaper sampler is adapted from Discord-Rice by Plyxen:
 https://github.com/Plyxen/discord-rice
 
-Discord-Rice is GPL-3.0-or-later. Silverglass preserves this attribution; consult the upstream license before redistributing a combined derivative. The sampler is kept as a small isolated function and is not copied into the Mystify-derived material routines.
+Discord-Rice is GPL-3.0-or-later. Its complete license is preserved at
+`LICENSES/Discord-Rice-GPL-3.0.txt`. The sampler is kept as a small isolated
+function and is not copied into the Mystify-derived material routines. A
+combined derivative distribution must comply with the applicable GPL terms.
