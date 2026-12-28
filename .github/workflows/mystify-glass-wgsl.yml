@@ -1,0 +1,21 @@
+name: Mystify Glass WGSL
+
+on:
+  push:
+    branches: [mystify-glass-experiment]
+    paths:
+      - "experiments/mystify-glass/**"
+      - "themes/Silverglass-Mystify-test.theme.css"
+      - ".github/workflows/mystify-glass-wgsl.yml"
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Parse and validate the Sunbird WGSL shader
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install stable Rust
+        run: rustup toolchain install stable --profile minimal
+      - name: Validate shader and embedded theme
+        run: cargo +stable run --manifest-path experiments/mystify-glass/validate/Cargo.toml
