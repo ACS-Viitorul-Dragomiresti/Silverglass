@@ -87,18 +87,19 @@ fn sg_glass(
     let distance = shape.x;
     let normal = shape.yz;
     let coverage = 1.0 - smoothstep(-0.9, 0.9, distance);
+    let scale = max(sunbird.scale, 0.5);
+    let outer_shadow = exp(-pow(max(distance, 0.0) / (6.0 * scale), 2.0)) * 0.11;
     if (coverage <= 0.001) {
-        return vec4f(0.0);
+        return vec4f(vec3f(0.006, 0.010, 0.017), outer_shadow);
     }
 
-    let scale = max(sunbird.scale, 0.5);
     let depth = max(-distance, 0.0);
     let side = normal.x * normal.x * normal.x * normal.x;
 
     // Mystify's inner/outer lens profile: the outer bevel pulls a little
     // light inward while the thicker inner curve compresses the backdrop.
-    let outer = 2.8 * sg_bevel(depth / (3.5 * scale));
-    let inner = 11.5 * mix(1.0, side, 0.28) * sg_bevel(depth / (16.0 * scale));
+    let outer = 4.0 * sg_bevel(depth / (5.0 * scale));
+    let inner = 23.0 * mix(1.0, side, 0.28) * sg_bevel(depth / (26.0 * scale));
     let displacement = outer - inner;
     let refracted_pos = pos + normal * displacement;
 
@@ -111,7 +112,7 @@ fn sg_glass(
     var color = sg_wallpaper(refracted_pos, blur_amount);
 
     // Smoky graphite tint, keeping enough of the wallpaper's colour visible.
-    color = mix(color, tint, 0.29);
+    color = mix(color, tint, 0.40);
     color *= 1.0 - 0.13 * exp(-depth / (5.0 * scale));
 
     // Directional silver reflection and a narrow specular rim.
@@ -119,19 +120,23 @@ fn sg_glass(
     let facing = dot(normal, light_dir);
     let near_light = max(facing, 0.0);
     let far_light = max(-facing, 0.0);
-    let rim = exp(-pow((depth - 1.0 * scale) / (1.65 * scale), 2.0));
+    // Mystify-style dark inner line followed by a narrow specular edge.
+    let dark_edge = exp(-pow((depth - 3.0 * scale) / (2.1 * scale), 2.0));
+    color *= 1.0 - dark_edge * 0.17;
+
+    let rim = exp(-pow((depth - 0.8 * scale) / (1.05 * scale), 2.0));
     let rim_strength = clamp(
-        rim * (0.18 + 0.52 * near_light + 0.24 * far_light),
+        rim * (0.24 + 0.58 * near_light + 0.34 * far_light),
         0.0,
-        0.64
+        0.78
     );
-    color = mix(color, vec3f(0.78, 0.87, 0.97), rim_strength);
+    color = mix(color, vec3f(0.88, 0.94, 1.0), rim_strength);
 
     // Soft interior glow on the side facing away from the virtual light.
     let body = exp(-depth / (22.0 * scale));
     color = mix(color, vec3f(0.33, 0.43, 0.55), body * far_light * 0.075);
 
-    return vec4f(clamp(color, vec3f(0.0), vec3f(1.0)), coverage * 0.91);
+    return vec4f(clamp(color, vec3f(0.0), vec3f(1.0)), coverage * 0.96);
 }
 
 fn sg_over(base: vec3f, layer: vec4f) -> vec3f {
@@ -150,10 +155,10 @@ fn main(@builtin(position) pos: vec4f) -> @location(0) vec4f {
 
     // Keep the OLED atmosphere; the panel glass is lighter only at its edges.
     let dim = clamp(sunbird.param.dim, 0.0, 1.0);
-    color *= 1.0 - dim * 0.73;
+    color *= 1.0 - dim * 0.18;
 
-    let glass_tint = vec3f(0.025, 0.037, 0.054);
-    let corner = 19.0 * scale;
+    let glass_tint = vec3f(0.012, 0.018, 0.028);
+    let corner = 27.0 * scale;
     let blur_base = sunbird.param.blur * scale;
 
     // Proportional shells align with Silverglass's floating Phoenix layout.
@@ -176,10 +181,10 @@ fn main(@builtin(position) pos: vec4f) -> @location(0) vec4f {
 
     // Centered title island and floating composer; the CSS makes their own
     // foreground controls transparent enough for this light to show through.
-    let title = vec4f(width * 0.176, height * 0.014, width * 0.833, height * 0.067);
+    let title = vec4f(width * 0.158, height * 0.012, width * 0.992, height * 0.068);
     let composer = vec4f(width * 0.166, height * 0.936, width * 0.842, height * 0.989);
-    color = sg_over(color, sg_glass(p, title, 23.0 * scale, blur_base * 0.78, glass_tint));
-    color = sg_over(color, sg_glass(p, composer, 15.0 * scale, blur_base * 0.82, glass_tint));
+    color = sg_over(color, sg_glass(p, title, 29.0 * scale, blur_base * 0.82, glass_tint));
+    color = sg_over(color, sg_glass(p, composer, 19.0 * scale, blur_base * 0.82, glass_tint));
 
     let grain = (sg_noise(floor(p / scale)) - 0.5) * 0.022 * sunbird.param.grain;
     color = clamp(color + vec3f(grain), vec3f(0.0), vec3f(1.0));
