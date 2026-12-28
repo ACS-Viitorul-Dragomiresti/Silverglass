@@ -5,4 +5,4 @@ edition = "2024"
 publish = false
 
 [dependencies]
-naga = { version = "30", features = ["wgsl-in"] }
+naga = { version = "=30.0.2", features = ["wgsl-in"] }
