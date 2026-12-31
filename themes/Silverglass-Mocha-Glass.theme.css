@@ -366,7 +366,7 @@
 /* Unicode emoji use the OS emoji fallback; install noto-fonts-emoji on CachyOS. */
 
 /* Silverglass Mocha surfaces use the shader only as a transparent tint:
-   the wallpaper is a separate shader layer; app surfaces must stay transparent. */
+   the procedural shader is a translucent wash; app surfaces stay transparent. */
 :root {
   /* Legacy Phoenix surface names read by several components. */
   --bg-primary: #1e1e2e00;
@@ -540,14 +540,14 @@
   border-color: rgba(203, 166, 247, 0.20);
 }
 
-/* Dark floating composer with a restrained glass edge. */
+/* Dark floating composer with a restrained mauve glass edge. */
 #composer-backing {
   background: rgba(30, 30, 46, 0.38);
   border: 1px solid rgba(203, 166, 247, 0.20);
   border-radius: 14px;
 }
 
-/* Subtle silver surface feedback; no bright white hover slabs. */
+/* Subtle lavender-mauve feedback; no bright white hover slabs. */
 #chat-item > #msg { margin-left: 4px; border-radius: 11px; }
 
 @shader background {
