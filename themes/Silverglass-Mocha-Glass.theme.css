@@ -3,7 +3,6 @@
  * Copyright (C) 2026 ACS-Viitorul-Dragomiresti
  *
  * Layout rules adapted from Midnight by refact0r (MIT).
- * Wallpaper shader adapted from discord-rice by Plyxen (GPL-3.0-or-later).
  * Figtree font files are licensed under SIL OFL 1.1; see fonts/OFL-Figtree.txt.
  *
  * @name Silverglass Mocha Glass
@@ -31,7 +30,7 @@
  * @param accent_3 color #89b4fa accent: buttons
  */
 
-/* Sunbird's shader parameter uniform is capped at 16 entries. Keep blur and grain first: the WGSL background shader requires both. */
+/* The shader uses no images and no runtime parameters; the palette remains adjustable. */
 /* Midnight's Phoenix semantic token map, with Silverglass neutral accents. */
 :root {
   --activity-timebar-progress-background: var(--param-accent_2);
@@ -417,10 +416,10 @@
   --scrollbar-thin-thumb: #b4befe66;
 }
 
-/* The workspace is the dimming veil above the shader and below the app. */
+/* Keep the workspace clear so the compositor's blurred backdrop remains visible. */
 /* The element rules. */
 
-/* Window backdrop. Midnight's backdrop (bg-3) is lighter than its panels (bg-4). */
+/* Window backdrop. The theme shader keeps this surface translucent for compositor blur. */
 #workspace { background: transparent; }
 
 /* The panel look: every region is its own rounded, outlined panel on the backdrop. Discord clips what is inside to the rounded corners only when both axes clip. */
