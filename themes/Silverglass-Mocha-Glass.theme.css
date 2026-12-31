@@ -6,12 +6,11 @@
  * Figtree font files are licensed under SIL OFL 1.1; see fonts/OFL-Figtree.txt.
  *
  * @name Silverglass Mocha Glass
- * @description Wallpaper-free Mocha glass with native Wayland compositor blur for Discord Phoenix.
+ * @description Wallpaper-free Mocha-tinted Silverglass; per-panel blur needs Sunbird renderer support.
  * @author ACS-Viitorul-Dragomiresti
- * @version 0.4.2-mocha
+ * @version 0.4.3-mocha
  * @source https://github.com/ACS-Viitorul-Dragomiresti/Silverglass
  * @mode dark
- * @backdrop blur
  * 
  * 
  * 
@@ -559,7 +558,7 @@ fn main(@builtin(position) pos: vec4f) -> @location(0) vec4f {
    let base = vec3f(0.075, 0.067, 0.115);
    let mauve = vec3f(0.095, 0.055, 0.13) * upper_left;
    let blue = vec3f(0.025, 0.045, 0.09) * lower_right;
-   let alpha = 0.14 + 0.035 * upper_left + 0.015 * lower_right;
+   let alpha = 1.0;
    return vec4f(base + mauve + blue, alpha);
 }
 }
