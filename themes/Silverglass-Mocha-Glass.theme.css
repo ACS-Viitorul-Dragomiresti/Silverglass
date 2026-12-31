@@ -533,6 +533,35 @@
 #guild-header > div:nth-child(3) svg { color: var(--midnight-text-1); }
 
 
+/* Native per-panel Liquid Glass. Sunbird's KWin/Wayland backend captures
+   this ::box surface, blurs the live UI behind it, and leaves later-painted
+   text/icons/controls as sharp cut-outs in the overlay. Keep the fill light:
+   the material's own sheen and rim supply the edge definition. */
+#rail-nav > #rail::box,
+#chat-pane::box,
+#forum-page::box,
+#thread-header::box,
+#member-list-aside::box,
+#friends-tab-panel::box,
+#friends-active-now::box,
+#dm-profile-aside::box,
+#channel-header::box,
+#friends-main > #el::box,
+#sidebar-nav > #channels > div::box {
+  background: rgba(30, 30, 46, 0.15);
+  backdrop-filter: blur(18px);
+  border-color: rgba(203, 166, 247, 0.22);
+  border-radius: 16px;
+}
+
+/* The composer is a smaller floating glass surface, not a fully opaque bar. */
+#composer-backing::box {
+  background: rgba(30, 30, 46, 0.20);
+  backdrop-filter: blur(14px);
+  border-color: rgba(203, 166, 247, 0.24);
+  border-radius: 14px;
+}
+
 /* Mocha glass finish: Midnight floating geometry over the compositor-blurred desktop. */
 #chat-pane, #sidebar-nav, #member-list-aside, #friends-active-now,
 #friends-tab-panel, #dm-profile-aside, #thread-header, #forum-page {
